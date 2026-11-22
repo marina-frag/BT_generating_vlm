@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch
+torchvision
+transformers>=4.49
+accelerate
+bitsandbytes
+qwen-vl-utils
+huggingface_hub
+pillow
+numpy
+matplotlib
+jupyter
