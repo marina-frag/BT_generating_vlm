@@ -1,0 +1,36 @@
+task: pick_marker_draw_cross_ep1
+instruction: Use the right arm to grasp the marker in the green cup and draw a black cross mark on the table and then put
+  it into the green cup.
+subtasks:
+- 1. Move the right arm to approach and align with the green cup.
+- 2. Grasp the marker in the green cup.
+- 3. Move the right arm to a position above the table.
+- 4. Lower the right arm to touch the table with the marker.
+- 5. Draw a black cross mark on the table.
+- 6. Lift the right arm from the table after drawing.
+- 7. Move the right arm to align with the green cup.
+- 8. Release the marker into the green cup.
+macro_steps:
+- step: Grasp the marker from the green cup
+  subtasks:
+  - 1
+  - 2
+  target: marker
+  destination: null
+  expected_end_state: the marker is out of the green cup
+- step: Draw a black cross mark on the table
+  subtasks:
+  - 3
+  - 4
+  - 5
+  - 6
+  target: table
+  destination: table
+  expected_end_state: a black cross mark is on the table
+- step: Place the marker into the green cup
+  subtasks:
+  - 7
+  - 8
+  target: marker
+  destination: green cup
+  expected_end_state: the marker is in the green cup

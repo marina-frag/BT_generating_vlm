@@ -1,0 +1,56 @@
+{
+  "task": "pick_pen_transfer_plate",
+  "created_utc": "2026-11-23T22:03:18+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "pick_pen_transfer_plate/episode_0_cam_high",
+  "source_split": "test_unseen",
+  "source_status": "successful",
+  "sheet_frames": [
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/0.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/25.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/75.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/125.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/175.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/250.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/275.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/325.jpg",
+    "annotated_data/pick_pen_transfer_plate/frames/episode_0_cam_high/350.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the left arm to grasp the pen, transfer it to the right arm and then place it in the blue plate.\n\nSubtasks:\n1. Move the left arm to approach and align the pen.\n2. Grasp the pen with the left arm.\n3. Move the left arm to transfer the pen towards the right arm.\n4. Grasp the pen with the right arm.\n5. Release the pen from the left arm.\n6. Move the right arm to align with the blue plate.\n7. Place the pen into the blue plate.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\n  \"macro_steps\": [\n    {\n      \"step\": \"Grasp the pen with the left arm\",\n      \"subtasks\": [1, 2],\n      \"target\": \"pen\",\n      \"destination\": \"left arm\",\n      \"expected_end_state\": \"the pen is held by the left arm\"\n    },\n    {\n      \"step\": \"Transfer the pen to the right arm\",\n      \"subtasks\": [3, 4, 5],\n      \"target\": \"pen\",\n      \"destination\": \"right arm\",\n      \"expected_end_state\": \"the pen is held by the right arm\"\n    },\n    {\n      \"step\": \"Place the pen in the blue plate\",\n      \"subtasks\": [6, 7],\n      \"target\": \"pen\",\n      \"destination\": \"blue plate\",\n      \"expected_end_state\": \"the pen is in the blue plate\"\n    }\n  ]\n}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471374-rpNMvPNp6hFJWqdRrI1T",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 2961,
+        "total_tokens": 4088,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2768,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+task: pick_mouse_place_laptop
+instruction: Use the left arm to grasp the mouse and then place it on the middle of the laptop
+subtasks:
+- 1. Move the left arm to approach and align the mouse.
+- 2. Grasp the mouse.
+- 3. Move the left arm to align with the middle of the laptop.
+- 4. Release the gripper to place the mouse on the middle of the laptop.
+macro_steps:
+- step: Grasp the mouse
+  subtasks:
+  - 1
+  - 2
+  target: mouse
+  destination: null
+  expected_end_state: the mouse is grasped
+- step: Place the mouse on the laptop
+  subtasks:
+  - 3
+  - 4
+  target: mouse
+  destination: middle of the laptop
+  expected_end_state: the mouse is on the middle of the laptop

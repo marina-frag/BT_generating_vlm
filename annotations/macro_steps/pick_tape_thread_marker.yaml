@@ -1,0 +1,19 @@
+task: pick_tape_thread_marker
+instruction: Use the right arm to grasp the tape and thread the tape's central hole
+  through the upright marker on the table.
+subtasks:
+- 1. Move the right arm to approach the tape.
+- 2. Grasp the tape.
+- 3. Move the right arm to align the tape's central hole with the upright marker on
+  the table.
+- 4. Thread the tape's central hole through the upright marker.
+macro_steps:
+- step: Thread the tape onto the upright marker
+  subtasks:
+  - 1
+  - 2
+  - 3
+  - 4
+  target: tape
+  destination: around the upright marker
+  expected_end_state: the upright marker passes through the tape's central hole

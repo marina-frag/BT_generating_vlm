@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pgffor}
+\pagestyle{empty}
+
+% Source PDFs
+\newcommand{\slides}{vlm_conditions_latex (1).pdf}
+\newcommand{\cards}{flashCardsPresentationTN.pptx.pdf}
+
+\begin{document}
+% 13 slides; the 14th flashcard page is ignored
+\foreach \n in {1,...,13}{%
+  \begin{center}
+    \fbox{\includegraphics[page=\n,width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{\slides}}
+
+    \vfill
+
+    \fbox{\includegraphics[page=\n,width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{\cards}}
+  \end{center}
+  \newpage
+}
+\end{document}

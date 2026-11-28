@@ -1,0 +1,32 @@
+task: stack_three_color_cubes_ep1
+instruction: Use the left arm to stack the green cube on top of the blue cube. Subsequently,
+  use the right arm to place the red cube on top of the green one to complete the
+  three-layer structure.
+subtasks:
+- 1. Move the left arm to align with the green cube.
+- 2. Grasp the green cube with the left arm.
+- 3. Move the left arm to align with the blue cube.
+- 4. Release the green cube to place it on top of the blue cube.
+- 5. Move the right arm to align with the red cube.
+- 6. Grasp the red cube with the right arm.
+- 7. Move the right arm to align with the green cube.
+- 8. Release the red cube to place it on top of the green cube.
+macro_steps:
+- step: Stack the green cube on the blue cube
+  subtasks:
+  - 1
+  - 2
+  - 3
+  - 4
+  target: green cube
+  destination: on top of the blue cube
+  expected_end_state: the green cube is on top of the blue cube
+- step: Place the red cube on the green cube
+  subtasks:
+  - 5
+  - 6
+  - 7
+  - 8
+  target: red cube
+  destination: on top of the green cube
+  expected_end_state: the red cube is on top of the green cube

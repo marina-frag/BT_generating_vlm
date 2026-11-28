@@ -1,0 +1,789 @@
+% Project proposal presentation (about 5 minutes, 13 slides)
+% Compile with pdfLaTeX, twice (the cover and closing slides use absolute positions).
+% To show speaker notes on a second screen, uncomment the two lines below.
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+% \usepackage{pgfpages}
+% \setbeameroption{show notes on second screen=right}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}              % Times for titles (IEEE look)
+\usepackage[scaled=0.92]{helvet}   % Helvetica for text
+\usepackage[varqu]{zi4}            % Inconsolata for code and node names
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,shapes.arrows}
+\frenchspacing
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% ---------- Colours ----------
+\definecolor{navy}{HTML}{13233A}
+\definecolor{ieee}{HTML}{00629B}
+\definecolor{rec}{HTML}{B0520C}
+\definecolor{bg}{HTML}{F6F7F4}
+\definecolor{bodytext}{HTML}{3F4B5B}
+\definecolor{muted}{HTML}{5D6876}
+\definecolor{bluetint}{HTML}{DCEBF4}
+\definecolor{bluetint2}{HTML}{C8DFEE}
+\definecolor{orangetint}{HTML}{F6E3D3}
+\definecolor{panel}{HTML}{EAF0F4}
+\definecolor{card}{HTML}{FDFDFB}
+\definecolor{cardline}{HTML}{DDE3E6}
+\definecolor{lightblue}{HTML}{8CC4E8}
+\definecolor{light}{HTML}{F3F1EA}
+\definecolor{textlight}{HTML}{C9D3DE}
+\definecolor{navy2}{HTML}{1D3150}
+\definecolor{seqblue}{HTML}{2C4A6E}
+\definecolor{testblue}{HTML}{2F6E9C}
+\definecolor{greybar}{HTML}{E2E7EA}
+\definecolor{treeline}{HTML}{5E7A99}
+\definecolor{jsonstr}{HTML}{F2B880}
+\definecolor{blockor}{HTML}{E07A1F}
+\definecolor{blocktop}{HTML}{F0A15C}
+\definecolor{scenebg}{HTML}{E4EAEE}
+\definecolor{tablec}{HTML}{D3DCE2}
+\definecolor{arm}{HTML}{8795A3}
+\definecolor{arm2}{HTML}{6B7886}
+\definecolor{bowlbody}{HTML}{6E8BA3}
+\definecolor{rim}{HTML}{9FB6C8}
+\definecolor{rimin}{HTML}{4F6D86}
+\definecolor{shadowc}{HTML}{B7C4CD}
+\definecolor{edge}{HTML}{9AA8B6}
+
+% ---------- Beamer look ----------
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=bg}
+\setbeamercolor{normal text}{fg=bodytext}
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size=\LARGE}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35cm}{\usebeamerfont{frametitle}\color{navy}\insertframetitle}\par\vspace*{0.05cm}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace*{0.8cm}%
+    \textcolor{muted}{\scriptsize M.~Fragkouli \textperiodcentered{} AILS Lab, NTUA}\hfill
+    \textcolor{muted}{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+    \hspace*{0.8cm}}\vspace*{0.3cm}}
+
+% ---------- Helpers ----------
+\newcommand{\cont}{\colorbox{bluetint}{\textcolor{ieee}{\ttfamily ContinueTask}}}
+\newcommand{\recov}{\colorbox{orangetint}{\textcolor{rec}{\ttfamily RequestRecovery}}}
+\newcommand{\cq}[1]{\textquotedblleft#1\textquotedblright}
+\newcommand{\sym}[1]{{\setlength{\fboxsep}{1pt}\fbox{\makebox[0.9em]{#1}}}}
+\newcommand{\chipR}{\colorbox{orangetint}{\textcolor{rec}{\bfseries Recover}}}
+\newcommand{\chipC}{\colorbox{bluetint}{\textcolor{ieee}{\bfseries Continue}}}
+
+% Style names are prefixed so they never clash with built-in TikZ keys.
+\tikzset{
+  card/.style={draw=cardline, fill=card, rounded corners=4pt, line width=0.6pt,
+               align=left, inner sep=6pt},
+  bt/.style={rounded corners=3pt, font=\ttfamily\footnotesize, minimum height=0.75cm,
+             inner xsep=6pt, align=center},
+  flow/.style={-{Stealth[length=6pt]}, line width=1.2pt, color=muted},
+  tile/.style={fill=panel, rounded corners=4pt, align=left, inner sep=7pt, anchor=north west},
+  numbadge/.style={circle, fill=navy, text=light, font=\scriptsize\bfseries, inner sep=1.5pt,
+                   minimum size=0.45cm},
+}
+
+\title{Can Small VLMs Write Useful Visual Conditions for Behavior Trees?}
+\author{Marina Fragkouli}
+
+\begin{document}
+
+% =====================================================================
+% 1. Cover
+% =====================================================================
+{\setbeamercolor{background canvas}{bg=navy}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west, text width=8.8cm, align=left, inner sep=0]
+    at ([xshift=1cm,yshift=-1.1cm]current page.north west) {%
+    {\color{lightblue}\scriptsize\bfseries PROJECT PROPOSAL \textperiodcentered{} AILS LAB, NTUA}\\[2pt]
+    {\color{textlight}\scriptsize Theme: Multimodal and Vision-Language Models}\\[0.4cm]
+    {\color{light}\rmfamily\bfseries\fontsize{24}{30}\selectfont
+      Can Small VLMs Write Useful Visual Conditions for Behavior Trees?}\\[0.45cm]
+    {\color{textlight}\small A local 3B vision-language model writes ROS~2 Behavior Trees.
+      A critic checks whether their visual conditions pick the right branch.}};
+  \node[anchor=south west, align=left, inner sep=0]
+    at ([xshift=1cm,yshift=0.9cm]current page.south west) {%
+    {\color{light}\bfseries Marina Fragkouli}\\[2pt]
+    {\color{textlight}\scriptsize Artificial Intelligence and Learning Systems Laboratory, NTUA}};
+
+  % Decorative tree whose VisualCheck looks at a camera frame
+  \begin{scope}[shift={($(current page.south east)+(-5.8,7.3)$)}, x=0.0085cm, y=-0.0085cm]
+    \draw[treeline, line width=1.2pt] (276,96) -- (136,220);
+    \draw[treeline, line width=1.2pt] (276,96) -- (416,220);
+    \draw[treeline, line width=1.2pt] (136,276) -- (66,400);
+    \draw[treeline, line width=1.2pt] (136,276) -- (206,400);
+    \fill[ieee, rounded corners=3pt] (196,40) rectangle (356,96);
+    \filldraw[fill=navy2, draw=treeline, line width=0.8pt, rounded corners=3pt] (56,220) rectangle (216,276);
+    \fill[rec, rounded corners=3pt] (336,220) rectangle (496,276);
+    \filldraw[fill=navy2, draw=lightblue, line width=1.2pt, rounded corners=3pt] (6,400) rectangle (126,456);
+    \draw[lightblue, line width=1.2pt] (66,428) ellipse [x radius=26, y radius=14];
+    \fill[lightblue] (66,428) circle [radius=7];
+    \fill[testblue, rounded corners=3pt] (146,400) rectangle (266,456);
+    \draw[lightblue, line width=1.2pt, dash pattern=on 3pt off 3pt] (66,456) -- (66,500);
+    \filldraw[fill=navy2, draw=lightblue, line width=0.8pt, rounded corners=2pt] (0,500) rectangle (220,596);
+    \fill[rim!70!navy] (50,560) arc[start angle=180, end angle=0, x radius=44, y radius=24] -- cycle;
+    \fill[rim] (94,560) ellipse [x radius=44, y radius=9];
+    \fill[blockor] (156,552) rectangle (184,580);
+  \end{scope}
+\end{tikzpicture}
+\note{Hi, I'm Marina. My question is whether a small vision-language model, running on my
+laptop with no training, can write the visual conditions of a robot's Behavior Tree so that
+the tree makes the right decision, and whether an automatic critic makes them better.}
+\end{frame}
+}
+
+% =====================================================================
+% 2. Why Behavior Trees
+% =====================================================================
+\begin{frame}[t]{Why Behavior Trees?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \node[anchor=north west, inner sep=0, text width=14.4cm, align=left, font=\small] at (0,6.35)
+    {If an AI can write the \textbf{conditions} of a tree, its decisions stay \textbf{explainable}
+     and run on an \textbf{open-source standard}: BehaviorTree.CPP in ROS~2.};
+
+  % ---- Node types (after the BT literature) ----
+  \node[card, anchor=north west, text width=6.4cm] at (0,5.35) {%
+    {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}\color{navy}%
+    \begin{tabular}{@{}p{1.45cm}p{0.55cm}p{1.95cm}p{1.8cm}@{}}
+      \rowcolor{panel}\textbf{Node} & & \textbf{Succeeds if} & \textbf{Fails if}\\
+      Fallback  & \sym{?} & one succeeds & all fail\\
+      Sequence  & \sym{$\rightarrow$} & all succeed & one fails\\
+      Parallel  & \sym{$\rightrightarrows$} & $\geq M$ succeed & $>N{-}M$ fail\\
+      Decorator & \sym{$\Diamond$} & custom & custom\\
+      Action    & \sym{\tiny a} & it completes & it cannot\\
+      \rowcolor{bluetint}Condition & \sym{\tiny c} & it is true & it is false
+    \end{tabular}}};
+
+  % ---- Example tree: pick a ball ----
+  \tikzset{
+    ctrl/.style={draw=navy, fill=card, minimum size=0.55cm, inner sep=1pt,
+                 font=\small\bfseries, text=navy},
+    act/.style={draw=navy, fill=card, rounded corners=1pt, font=\scriptsize, align=center,
+                inner sep=3pt, text width=1.4cm, text=navy},
+    cond/.style={ellipse, draw=ieee, fill=bluetint, line width=0.9pt, font=\scriptsize,
+                 align=center, text=navy, inner sep=1pt, text width=1.1cm},
+  }
+  \node[ctrl] (root) at (10.6,5.3) {$\rightarrow$};
+  \node[act]  (find) at (8.0,4.35) {Find ball};
+  \node[ctrl] (pick) at (10.6,4.35) {$\rightarrow$};
+  \node[anchor=west, font=\scriptsize\itshape, text=muted] at (pick.east) {Pick ball};
+  \node[act]  (place) at (13.3,4.35) {Place ball};
+  \node[ctrl] (fb1) at (8.95,3.3) {?};
+  \node[ctrl] (fb2) at (12.45,3.3) {?};
+  \node[cond] (c1) at (8.1,2.25) {Ball close?};
+  \node[act]  (a1) at (9.85,2.25) {Approach ball};
+  \node[cond] (c2) at (11.55,2.25) {Ball grasped?};
+  \node[act]  (a2) at (13.3,2.25) {Grasp ball};
+  \foreach \a/\b in {root/find, root/pick, root/place, pick/fb1, pick/fb2,
+                     fb1/c1, fb1/a1, fb2/c2, fb2/a2}
+    \draw[navy, line width=0.7pt] (\a.south) -- (\b.north);
+
+  % ---- Benefits: 5 tiles across the 14.4cm width ----
+  \foreach \x/\hd/\tx in {0/Readable/{every decision can be traced},
+                          2.93/Modular/{subtrees are reused},
+                          5.86/Memory/{via proper condition node placement},
+                          8.79/Reactive/{conditions re-checked every tick},
+                          11.72/{ROS 2 standard}/{BehaviorTree.CPP, used by Nav2}}
+    \node[tile, text width=2.4cm, inner sep=4pt, align=center] at (\x,1.3) {%
+      {\color{ieee}\small\bfseries \hd}\\[1pt]{\scriptsize \tx}};
+\end{tikzpicture}
+\note{This is how I got here. During my internship I met Behavior Trees. A tree is ticked
+from the root, and every node answers success, failure or running. What I liked is that
+conditions, like "is the ball close?", decide which branch runs, and you can read every
+decision. So I thought: if an AI can write these conditions, the result is explainable and
+runs on BehaviorTree.CPP, the open-source standard in ROS 2.}
+\end{frame}
+
+% =====================================================================
+% 3. Problem: episode 62
+% =====================================================================
+\begin{frame}[t]{A valid tree can still decide wrong}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \node[anchor=north west, inner sep=0, text width=14.4cm, align=left, font=\small] at (0,6.35)
+    {Even when a tree is generated, what makes it useful is \textbf{which} conditions it checks
+     and \textbf{where} they lead.};
+
+  % ---- Scene: ViFailback episode 62 ----
+  \begin{scope}[shift={(0,5.45)}, x=0.0085cm, y=-0.0085cm]
+    \begin{scope}
+      \clip[rounded corners=4pt] (0,0) rectangle (560,470);
+      \fill[scenebg] (0,0) rectangle (560,470);
+      \fill[tablec] (0,330) rectangle (560,470);
+    \end{scope}
+    \fill[arm] (420,0) rectangle (448,130);
+    \fill[arm2] (396,130) rectangle (472,148);
+    \fill[arm2] (396,148) rectangle (408,196);
+    \fill[arm2] (460,148) rectangle (472,196);
+    \fill[shadowc] (220,378) ellipse [x radius=128, y radius=12];
+    \fill[bowlbody] (92,300) arc[start angle=180, end angle=0, x radius=128, y radius=80] -- cycle;
+    \fill[rim] (220,300) ellipse [x radius=128, y radius=30];
+    \fill[rimin] (220,300) ellipse [x radius=110, y radius=22];
+    \draw[ieee, line width=1.2pt, dash pattern=on 3pt off 2pt] (194,278) rectangle (246,314);
+    \draw[ieee, line width=1.2pt, dash pattern=on 4pt off 3pt] (398,270) .. controls (330,190) .. (252,268);
+    \fill[shadowc] (440,346) ellipse [x radius=54, y radius=9];
+    \fill[blocktop] (400,272) -- (422,252) -- (492,252) -- (470,272) -- cycle;
+    \fill[rec] (470,272) -- (492,252) -- (492,322) -- (470,342) -- cycle;
+    \fill[blockor] (400,272) rectangle (470,342);
+  \end{scope}
+  \node[anchor=north west, text width=4.76cm, align=left, inner sep=0, font=\scriptsize]
+    at (0,1.3) {ViFailback episode 62, \cq{place the orange block into the bowl}: the block
+    lands \textbf{next to} the bowl. The right decision is \textbf{RequestRecovery}.};
+
+  % ---- Three conditions ----
+  \node[card, anchor=north west, text width=8.4cm] (c1) at (5.5,5.45) {%
+    {\color{rec}\scriptsize\bfseries WRONG QUESTION}\\[2pt]
+    {\color{navy}\ttfamily\small \cq{the block is visible?}}\\[4pt]
+    {\scriptsize answer: \textbf{yes} $\rightarrow$ \cont\quad\textcolor{rec}{\textbf{Wrong: not in the bowl}}}};
+  \fill[rec] (c1.north west) rectangle ([xshift=3pt]c1.south west);
+
+  \node[card, anchor=north west, text width=8.4cm] (c2) at ([yshift=-0.15cm]c1.south west) {%
+    {\color{rec}\scriptsize\bfseries WRONG WIRING}\\[2pt]
+    {\color{navy}\ttfamily\small \cq{the block is outside the bowl?}}\\[4pt]
+    {\scriptsize answer: \textbf{yes} $\rightarrow$ \cont\quad\textcolor{rec}{\textbf{Wrong: True wired to continue}}}};
+  \fill[rec] (c2.north west) rectangle ([xshift=3pt]c2.south west);
+
+  \node[card, anchor=north west, text width=8.4cm] (c3) at ([yshift=-0.15cm]c2.south west) {%
+    {\color{ieee}\scriptsize\bfseries USEFUL}\\[2pt]
+    {\color{navy}\ttfamily\small \cq{the block is inside the bowl?}}\\[4pt]
+    {\scriptsize answer: \textbf{no} $\rightarrow$ \recov\quad\textcolor{ieee}{\textbf{$\checkmark$ Right}}}};
+  \fill[ieee] (c3.north west) rectangle ([xshift=3pt]c3.south west);
+\end{tikzpicture}
+\note{After each step the robot must decide: continue, or ask for recovery. Here it tried to
+put the orange block into the bowl, and the block landed next to it. All three trees are
+valid. The first asks the wrong question. The second asks a good question but wires the
+answer to the wrong branch. Only the third decides right. So the hard part is not the syntax,
+it is which conditions the tree checks and where they lead.}
+\end{frame}
+
+% =====================================================================
+% 4. Research questions
+% =====================================================================
+\begin{frame}[t]{Research questions}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{rq/.style={card, anchor=north west, text width=6.6cm, minimum height=2.8cm}}
+  \node[rq] at (0,6.3) {%
+    {\color{ieee}\rmfamily\bfseries\huge RQ1}\\[3pt]
+    {\small\color{navy} Does a small local VLM write relevant, correctly wired conditions?
+     Is its free-form XML valid?}\\[5pt]
+    \colorbox{panel}{\scriptsize validity rates \textperiodcentered{} 30 blind-rated conditions}};
+  \node[rq] at (7.38,6.3) {%
+    {\color{ieee}\rmfamily\bfseries\huge RQ2}\\[3pt]
+    {\small\color{navy} Does critic feedback improve continue/recover decisions over one
+     generation?}\\[5pt]
+    \colorbox{panel}{\scriptsize method B vs method A}};
+  \node[rq] at (0,3.0) {%
+    {\color{ieee}\rmfamily\bfseries\huge RQ3}\\[3pt]
+    {\small\color{navy} Does the gain survive best-of-N with the same dev data and the same
+     budget?}\\[5pt]
+    \colorbox{panel}{\scriptsize method B vs method C}};
+  \node[rq] at (7.38,3.0) {%
+    {\color{ieee}\rmfamily\bfseries\huge RQ4}\\[3pt]
+    {\small\color{navy} Which errors come from wording or wiring, and which from perception?
+     Does the answer depend on the image at all?}\\[5pt]
+    \colorbox{panel}{\scriptsize reference D \textperiodcentered{} wording test \textperiodcentered{} blank / mismatched image}};
+\end{tikzpicture}
+\note{Four questions. First, can the small model write useful, correctly wired conditions at
+all, and how often is free XML valid. Second, does a critic help over one try. Third, the
+control: does that gain survive when best-of-N gets the same budget and data. Fourth, when the
+tree is wrong, is it the wording and wiring, or does the model simply not see well enough? To
+check that it really looks, the same conditions also run on a blank and on a mismatched image:
+if the answer does not change, it comes from the text, not the image.}
+\end{frame}
+
+% =====================================================================
+% 5. Foundations: what we take from each paper
+% =====================================================================
+\begin{frame}[t]{Built on two papers}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{
+    hdr/.style={anchor=north west, fill=navy, rounded corners=4pt, inner sep=6pt,
+                text width=6.48cm, align=left, text=light},
+    taken/.style={anchor=north west, fill=panel, rounded corners=3pt, inner sep=5pt,
+                  text width=2.7cm, minimum height=1.0cm, align=left, font=\scriptsize, text=navy},
+    here/.style={anchor=north west, fill=bluetint, rounded corners=3pt, inner sep=5pt,
+                 text width=2.85cm, minimum height=1.0cm, align=left, font=\scriptsize, text=navy},
+  }
+  % ---- Wake et al. ----
+  \node[hdr] at (0,6.35) {{\small\bfseries Wake et al.\ 2025 \textperiodcentered{} execution}\\
+    {\scriptsize\color{textlight} VLM-driven BT \textperiodcentered{} GPT-4o \textperiodcentered{} human feedback}};
+  \foreach \y/\ta/\hr in {5.3/{Free-form \texttt{VisualCheck} nodes, fixed VLM prompt}/{Local 3B model, yes/no/unclear logits},
+                          4.2/{Human feedback on the tree}/{Automatic critic using dev images}} {
+    \node[taken] (t) at (0,\y) {\ta};
+    \node[here]  (h) at (3.62,\y) {\hr};
+    \draw[flow] (t.east) -- (h.west);
+  }
+  \node[anchor=north west, fill=navy2, rounded corners=4pt, inner sep=7pt, text width=6.46cm,
+        align=left, text=light, font=\scriptsize] at (0,3.0) {%
+    {\small\bfseries\color{lightblue} The gap}\\[3pt]
+    Wake et al.\ needed a large model and a human.\\
+    Izzo et al.\ needed fine-tuning for valid trees.\\[3pt]
+    \textbf{Here:} small, local, no training, automatic correction.};
+
+  % ---- Izzo et al. ----
+  \node[hdr] at (7.5,6.35) {{\small\bfseries Izzo et al.\ 2026 \textperiodcentered{} data preparation}\\
+    {\scriptsize\color{textlight} small VLMs \textperiodcentered{} QLoRA \textperiodcentered{} Open X-Embodiment}};
+  \foreach \y/\ta/\hr in {5.3/{3$\times$3 frame sheet, K-center greedy}/{Applied to ViFailback episodes},
+                          4.2/{Teacher Scene Analysis + validator}/{Macro-steps, eye-checked, never labels},
+                          3.1/{Structural and lexical augmentation}/{Dev checks, wording and grounding tests},
+                          2.0/{Analysis-then-tree, restricted nodes}/{JSON slots to XML, 6 node types}} {
+    \node[taken] (t) at (7.5,\y) {\ta};
+    \node[here]  (h) at (11.12,\y) {\hr};
+    \draw[flow] (t.east) -- (h.west);
+  }
+  \node[anchor=north west, fill=orangetint, rounded corners=3pt, inner sep=5pt, text width=14.06cm,
+        align=left, font=\scriptsize, text=navy] at (0,0.75)
+    {\textbf{\color{rec}Not taken:} teacher output as ground truth \textperiodcentered{}
+     QLoRA fine-tuning (kept only as an extension)};
+\end{tikzpicture}
+\note{The project combines two papers. From Wake et al. I take the execution idea: free-form
+visual conditions answered by a VLM, and a feedback loop, but I replace their human with an
+automatic critic and their large model with a local 3B one. From Izzo et al. I take the data
+preparation: the frame sheet, the teacher Scene Analysis with a validator, the augmentation and
+the restricted nodes. I do not use teacher output as ground truth, and I do not fine-tune.}
+\end{frame}
+
+% =====================================================================
+% 6. Pipeline
+% =====================================================================
+\begin{frame}[t]{One small model, three roles}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{pstep/.style={card, anchor=north, text width=2.3cm, inner sep=4pt,
+                         minimum height=3.3cm, font=\scriptsize}}
+
+  \node[pstep] (s1) at (1.29,6.0) {%
+    {\color{navy}\small\bfseries Task}\\[3pt]
+    Instruction and one macro-step: \cq{place the block into the bowl}\\[5pt]
+    \colorbox{panel}{input}};
+  \node[pstep, draw=ieee, line width=1.2pt] (s2) at (4.245,6.0) {%
+    {\color{navy}\small\bfseries Generator}\\[3pt]
+    Writes up to 3 conditions, their polarity and all/any as JSON slots\\[5pt]
+    \colorbox{bluetint}{\textcolor{ieee}{Qwen2.5-VL-3B}}};
+  \node[pstep] (s3) at (7.2,6.0) {%
+    {\color{navy}\small\bfseries Compiler\,+\,parser}\\[3pt]
+    Builds the BT.CPP XML. Every tree loads.\\[5pt]
+    \colorbox{panel}{script}};
+  \node[pstep, draw=ieee, line width=1.2pt] (s4) at (10.155,6.0) {%
+    {\color{navy}\small\bfseries VisualCheck}\\[3pt]
+    Answers each condition on each image: yes, no or unclear\\[5pt]
+    \colorbox{bluetint}{\textcolor{ieee}{Qwen2.5-VL-3B}}};
+  \node[pstep] (s5) at (13.11,6.0) {%
+    {\color{navy}\small\bfseries Decision}\\[3pt]
+    \texttt{bt\_replay} ticks the tree:\\ {\ttfamily ContinueTask} or {\ttfamily RequestRecovery}\\[5pt]
+    \colorbox{panel}{BT engine}};
+
+  \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5}
+    \draw[flow] (\a.east) -- (\b.west);
+  \foreach \s/\n in {s1/1, s2/2, s3/3, s4/4, s5/5}
+    \node[numbadge] at (\s.north) {\n};
+
+  % ---- Stat tiles ----
+  \foreach \x/\num/\lbl in {0/3 roles/{generator, critic, VisualCheck},
+                            3.65/3B/{parameters, 4-bit},
+                            7.3/$\approx$3--4 GB/{VRAM on an 8 GB laptop GPU},
+                            10.95/0/{training runs}}
+    \node[tile, text width=2.95cm] at (\x,2.15) {%
+      {\color{ieee}\rmfamily\bfseries\LARGE \num}\\[2pt]{\scriptsize \lbl}};
+\end{tikzpicture}
+\note{The whole system uses one small model, Qwen2.5-VL with 3 billion parameters, in 4-bit,
+on my laptop, with three prompts. As generator it writes the conditions. A script turns them
+into a BehaviorTree.CPP tree. As VisualCheck model it answers each condition on each image.
+The tree engine gives the decision. The third role, the critic, comes in two slides.}
+\end{frame}
+
+% =====================================================================
+% 7. Slots to tree
+% =====================================================================
+\begin{frame}[t]{Slots in, valid tree out}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \node[anchor=north west, inner sep=0, font=\small] at (0,6.35)
+    {The model fills three slots. A script builds the tree from 6 node types.};
+
+  % ---- JSON slots ----
+  \node[anchor=north west, fill=navy, rounded corners=4pt, inner sep=9pt, text width=5.2cm,
+        align=left, font=\ttfamily\scriptsize, text=light] (json) at (0,5.6) {%
+    \{\\
+    \hspace*{1em}{\color{lightblue}"conditions"}: [\\
+    \hspace*{2em}{\color{jsonstr}"the block is inside the bowl"}\\
+    \hspace*{1em}],\\
+    \hspace*{1em}{\color{lightblue}"true\_means"}: [{\color{jsonstr}"success"}],\\
+    \hspace*{1em}{\color{lightblue}"compose"}: {\color{jsonstr}"all"}\\
+    \}};
+  \node[anchor=north west, text width=5.6cm, align=left, inner sep=0, font=\scriptsize, text=navy]
+    at ([yshift=-0.25cm]json.south west)
+    {Wording, polarity and composition stay the model's choice: \textbf{that is what we measure.}};
+
+  % ---- compile arrow ----
+  \node[single arrow, fill=ieee, minimum height=1.0cm, minimum width=0.7cm,
+        single arrow head extend=3pt, inner sep=0] at (6.4,4.05) {};
+  \node[font=\scriptsize\bfseries, text=muted] at (6.4,4.65) {compile};
+
+  % ---- Behavior Tree ----
+  \node[bt, fill=navy, text=light, minimum width=2.0cm] (fb) at (11.35,5.35) {?~Fallback};
+  \node[bt, fill=seqblue, text=light, minimum width=2.0cm] (sq) at (9.7,4.0) {$\rightarrow$~Sequence};
+  \node[bt, fill=orangetint, text=rec, font=\ttfamily\footnotesize\bfseries] (rr) at (12.95,4.0) {RequestRecovery};
+  \node[bt, fill=card, draw=ieee, line width=1.2pt, text width=2.3cm] (vc) at (8.3,2.55)
+    {{\color{ieee}\bfseries VisualCheck}\\[1pt]{\sffamily\scriptsize\color{navy}\cq{inside the bowl?}}};
+  \node[bt, fill=bluetint, text=ieee, font=\ttfamily\footnotesize\bfseries] (ct) at (11.05,2.55) {ContinueTask};
+  \draw[edge, line width=1pt] (fb.south) -- (sq.north);
+  \draw[edge, line width=1pt] (fb.south) -- (rr.north);
+  \draw[edge, line width=1pt] (sq.south) -- (vc.north);
+  \draw[edge, line width=1pt] (sq.south) -- (ct.north);
+
+  % ---- The 6 node types ----
+  \node[anchor=south west, inner sep=0, font=\scriptsize\bfseries, text=navy] at (7.1,1.15)
+    {The only 6 node types the compiler uses};
+  \tikzset{ntype/.style={anchor=north west, rounded corners=3pt, inner sep=2pt, text width=2.1cm,
+                         minimum height=0.85cm, align=left, font=\scriptsize, text=navy}}
+  \node[ntype, fill=panel] at (0,1.0)
+    {{\ttfamily\bfseries Sequence}\\ $\rightarrow$ all succeed};
+  \node[ntype, fill=panel] at (2.43,1.0)
+    {{\ttfamily\bfseries Fallback}\\ ? try the next};
+  \node[ntype, fill=panel] at (4.86,1.0)
+    {{\ttfamily\bfseries Inverter}\\ $\neg$ flips result};
+  \node[ntype, fill=bluetint, draw=ieee] at (7.29,1.0)
+    {{\ttfamily\bfseries VisualCheck}\\ asks the VLM};
+  \node[ntype, fill=bluetint] at (9.72,1.0)
+    {{\ttfamily\bfseries ContinueTask}\\ action: go on};
+  \node[ntype, fill=orangetint] at (12.15,1.0)
+    {{\ttfamily\bfseries RequestRecovery}\\ action: recover};
+\end{tikzpicture}
+\note{Small models without fine-tuning almost never write valid BehaviorTree.CPP XML. So the
+model fills three slots instead: the condition text, what True means, and whether all or any
+must hold. A script builds the tree, using only these six node types. If the block is inside
+the bowl, the Sequence succeeds and the robot continues; if not, the Fallback takes the
+recovery branch. Every tree is valid, and what is left to the model is what we study.}
+\end{frame}
+
+% =====================================================================
+% 8. Critic
+% =====================================================================
+\begin{frame}[t]{A critic checks each tree before it is locked}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{loopn/.style={card, text width=2.6cm, minimum height=1.45cm, font=\scriptsize,
+                         draw=edge, line width=0.8pt}}
+
+  \node[loopn] (gen) at (1.6,5.0) {{\color{navy}\small\bfseries Generator}\\[2pt] Qwen: writes or revises the tree};
+  \node[loopn] (run) at (5.5,5.0) {{\color{navy}\small\bfseries Try on dev}\\[2pt] Script: \texttt{bt\_replay} on 2--4 dev images of the same step};
+  \node[loopn, fill=bluetint, draw=ieee, line width=1.2pt] (cri) at (5.5,2.4)
+    {{\color{navy}\small\bfseries Critic}\\[2pt] {\color{navy}Qwen, other prompt: reads report 1 and table 2}};
+  \node[loopn] (fbk) at (1.6,2.4) {{\color{navy}\small\bfseries Feedback}\\[2pt] JSON: what to change and why};
+  \draw[flow] (gen.east) -- (run.west);
+  \draw[flow] (run.south) -- (cri.north);
+  \draw[flow] (cri.west) -- (fbk.east);
+  \draw[flow] (fbk.north) -- (gen.south);
+  \node[text width=2.3cm, align=center, font=\scriptsize\bfseries, text=muted] at (3.55,3.7)
+    {at most 2 rounds, then keep the last valid tree};
+  \node[anchor=north west, text width=6.9cm, align=left, inner sep=0, font=\scriptsize, text=navy]
+    at (0.3,1.2) {\textbf{A tree is good if it decides right on images:} on dev images while
+    it is built, on test images for the results. Dev images come from ViFailback's train split,
+    with human labels, and are never used for the results.};
+
+  % ---- 1. Dev report ----
+  \node[card, anchor=north west, text width=6.5cm] (rep) at (7.6,6.3) {%
+    {\color{navy}\small\bfseries 1. Dev report}\ {\scriptsize\color{muted}(script): is the tree wrong?}\\[3pt]
+    {\scriptsize Tree: \cq{the block is outside the bowl?}, True wired to {\ttfamily ContinueTask}}\\[4pt]
+    {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}\color{navy}%
+    \begin{tabular}{@{}p{1.75cm}p{0.75cm}p{1.45cm}p{1.95cm}@{}}
+      \rowcolor{panel}\textbf{dev image} & \textbf{answer} & \textbf{tree decides} & \textbf{label}\\
+      block outside & yes & Continue & Recover \textcolor{rec}{$\times$}\\
+      block inside  & no  & Recover  & Continue \textcolor{rec}{$\times$}
+    \end{tabular}}};
+
+  % ---- 2. Truth table ----
+  \node[card, anchor=north west, text width=6.5cm] (tt) at ([yshift=-0.2cm]rep.south west) {%
+    {\color{navy}\small\bfseries 2. Truth table}\ {\scriptsize\color{muted}(parser, no image): where is the error?}\\[3pt]
+    {\scriptsize\color{navy} yes $\rightarrow$ {\ttfamily ContinueTask} \textperiodcentered{}
+     no $\rightarrow$ {\ttfamily RequestRecovery}\\[2pt]
+     \textbf{\color{rec}The answers are right; the wiring is inverted.}}};
+
+  \node[anchor=north west, fill=navy, rounded corners=4pt, inner sep=8pt, text width=6.5cm,
+        align=left, text=light, font=\small\itshape] at ([yshift=-0.2cm]tt.south west)
+    {Critic: \cq{The tree continues when the block is outside the bowl. Wire True to RequestRecovery.}};
+\end{tikzpicture}
+\note{A tree is good if it decides right on images. While we build it, we check this on dev
+images: other episodes of the same task and step, from ViFailback's train split, with human
+labels. They are never used for the results; only the test images are. No training happens: the
+model stays the same, only this one tree changes. The generator, which is Qwen, writes a tree.
+A script, bt_replay, runs it on 2 to 4 dev images and compares each decision with the label:
+that is report 1, and it says whether the tree is wrong. The parser adds the truth table, what
+the tree decides for a yes and for a no, with no image: that is table 2, and it says where the
+error is. The critic, Qwen with another prompt, reads both and writes what to change.
+Self-correction without an outside signal often fails, so the labels are its signal. Here the
+answers are right, but the tree continues when the block is outside the bowl, so the critic asks
+to rewire. At most two rounds.}
+\end{frame}
+
+% =====================================================================
+% 9. Data preparation (after Izzo et al.)
+% =====================================================================
+\begin{frame}[t]{Preparing ViFailback, after Izzo et al.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \node[anchor=north west, inner sep=0, text width=14.4cm, align=left, font=\small] at (0,6.35)
+    {\textbf{ViFailback} (CVPR 2026): real robot recordings with failures, labelled per episode.
+     We turn them into examples of \textbf{image + step + right decision}.};
+
+  % ---- Five steps (boxes drawn first, text on top) ----
+  \foreach \i in {0,...,4} {
+    \pgfmathsetmacro{\xl}{\i*2.955}
+    \filldraw[fill=card, draw=cardline, line width=0.6pt, rounded corners=4pt]
+      (\xl,2.75) rectangle ({\xl+2.58},5.3);
+    \node[numbadge] at ({\xl+1.29},5.3) {\pgfmathtruncatemacro{\n}{\i+1}\n};
+  }
+  \filldraw[fill=bluetint, draw=ieee, line width=1.2pt, rounded corners=4pt] (8.865,2.75) rectangle (11.445,5.3);
+  \node[numbadge] at (10.155,5.3) {4};
+  \foreach \i in {0,...,3}
+    \draw[flow] ({\i*2.955+2.6},4.05) -- ({\i*2.955+2.935},4.05);
+
+  \tikzset{steptxt/.style={anchor=north, text width=2.3cm, align=left, font=\scriptsize, inner sep=0}}
+  \node[steptxt] at (1.29,5.0) {{\color{navy}\small\bfseries Episodes}\\[3pt]
+    {\color{ieee}\bfseries 506} benchmark, 28 tasks\\[2pt]
+    {\color{ieee}\bfseries 4,705} train, 104 tasks};
+  \node[steptxt] at (4.245,5.0) {{\color{navy}\small\bfseries Frame sheet}\\[3pt]
+    9 distinct frames, K-center greedy};
+  \foreach \r in {0,1,2} \foreach \c in {0,1,2}
+    \fill[bluetint2, rounded corners=1pt] ({3.69+\c*0.38},{2.85+\r*0.3}) rectangle ({3.69+\c*0.38+0.34},{2.85+\r*0.3+0.26});
+  \fill[blockor] (4.12,3.21) rectangle (4.2,3.29);
+  \node[steptxt] at (7.2,5.0) {{\color{navy}\small\bfseries Teacher LLM}\\[3pt]
+    Macro-steps (one tree per step) with expected end states; checked by a validator};
+  \node[steptxt] at (10.155,5.0) {{\color{navy}\small\bfseries Eye check (ours)}\\[3pt]
+    Every YAML and frame sheet; teacher output never becomes a label};
+  \node[steptxt] at (13.11,5.0) {{\color{navy}\small\bfseries Labels R1--R3}\\[3pt]
+    Dev $\approx$200: build trees\\ Test $\approx$200: results\\ (+ 5 unseen tasks)};
+
+  % ---- Augmentation and difference ----
+  \node[card, anchor=north west, text width=8.6cm] at (0,2.4) {%
+    {\color{navy}\small\bfseries Augmentation (adapted)}\\[3pt]
+    {\scriptsize \textbf{Structural:} equivalent trees (negation + \texttt{Inverter}, swapped
+     branches) must decide the same in \texttt{bt\_replay}.\\[2pt]
+     \textbf{Lexical:} paraphrased conditions should get the same answer.\\[2pt]
+     Used only for dev checks and the wording test (RQ4).}};
+  \node[anchor=north west, fill=navy, rounded corners=4pt, inner sep=6pt, text width=4.68cm,
+        align=left, text=light, font=\scriptsize] at (9.3,2.4) {%
+    {\small\bfseries\color{lightblue} Key difference}\\[3pt]
+    In Izzo et al.\ the data train a model. Here they are a \textbf{test set}: a human checks
+    every example and nothing is trained.};
+\end{tikzpicture}
+\note{To score a tree we need examples with a known answer: an image, a step, and the right
+decision. ViFailback has real robot recordings with failures, but it is labelled per episode.
+I follow the data preparation of Izzo et al.: nine distinct frames per episode in a sheet, so a
+teacher model sees the whole episode and splits the instruction into macro-steps, because each
+tree checks one step. Its expected end states are never shown to A to C; they only seed my
+hand-written conditions for D. Unlike Izzo et al., I check every output by eye, and the teacher
+never gives labels, because here the data are a test set, not training data. Dev comes from the
+train split, test from the benchmark. Augmentation is used only to test the tools and for the
+controlled wording test.}
+\end{frame}
+
+% =====================================================================
+% 10. Label rules
+% =====================================================================
+\begin{frame}[t]{Three rules: one label per image and step}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{rmark/.style={circle, inner sep=1pt, minimum size=0.5cm, font=\scriptsize\bfseries, text=light}}
+
+  % ---- Failed episode ----
+  \node[anchor=west, text width=2.6cm, align=left, inner sep=0, font=\small\bfseries, text=navy]
+    at (0,5.3) {Failed episode};
+  \fill[bluetint, rounded corners=2pt] (3.0,5.05) rectangle (7.4,5.55);
+  \node[font=\scriptsize, text=navy] at (5.2,5.3) {pick the block};
+  \fill[orangetint, rounded corners=2pt] (7.45,5.05) rectangle (14.4,5.55);
+  \node[anchor=west, font=\scriptsize\bfseries, text=rec] at (7.6,5.3) {place into the bowl: fails};
+  \draw[navy, line width=1.5pt] (12.5,5.0) -- (12.5,5.9);
+  \node[rmark, fill=ieee] at (12.5,6.1) {R3};
+  \node[anchor=east, font=\tiny, text=muted] at (12.2,6.1) {failure keyframe};
+  \draw[navy, line width=1.5pt] (14.15,5.0) -- (14.15,5.9);
+  \node[rmark, fill=rec] at (14.15,6.1) {R1};
+  \node[anchor=east, font=\tiny, text=muted] at (13.85,6.1) {last frame};
+
+  % ---- Successful episode ----
+  \node[anchor=west, text width=2.6cm, align=left, inner sep=0, font=\small\bfseries, text=navy]
+    at (0,3.9) {Successful episode};
+  \fill[bluetint, rounded corners=2pt] (3.0,3.65) rectangle (7.4,4.15);
+  \node[font=\scriptsize, text=navy] at (5.2,3.9) {pick the block};
+  \fill[bluetint2, rounded corners=2pt] (7.45,3.65) rectangle (14.4,4.15);
+  \node[anchor=west, font=\scriptsize\bfseries, text=ieee] at (7.6,3.9) {place into the bowl: succeeds};
+  \draw[navy, line width=1.5pt] (14.15,3.6) -- (14.15,4.5);
+  \node[rmark, fill=ieee] at (14.15,4.7) {R2};
+  \node[anchor=east, font=\tiny, text=muted] at (13.85,4.7) {last frame};
+
+  % ---- Rule table ----
+  \node[card, anchor=north west, text width=13.98cm] at (0,3.4) {%
+    {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}\color{navy}%
+    \begin{tabular}{@{}p{0.9cm}p{2.6cm}p{3.9cm}p{3.0cm}p{2.4cm}@{}}
+      \rowcolor{panel}\textbf{Rule} & \textbf{Episode} & \textbf{Step asked about} & \textbf{Frame} & \textbf{Label}\\
+      R1 & failed     & the failing step            & last frame       & \chipR\\
+      R2 & successful & the last step               & last frame       & \chipC\\
+      R3 & failed     & the step before the failure & failure keyframe & \chipC
+    \end{tabular}}\\[4pt]
+    {\scriptsize\color{navy} \textbf{Label:} after \emph{this step}, seen in \emph{this image},
+     continue or recover? A successful episode has no failed step, so it never gives Recover.
+     R3 balances the classes (only 55 successful episodes) and is harder: same scene as R1,
+     different step.}\\[2pt]
+    {\scriptsize\color{muted} Every dev and test example is audited by eye; a second annotator
+     checks 20\% of the test set ($\kappa$).}};
+\end{tikzpicture}
+\note{A label answers one question: after this step, seeing this image, should the robot
+continue or recover? These are the two branches of the tree. ViFailback labels episodes, so
+three rules make one label per image and step. A task succeeds only if every step succeeds, and
+fails if any step fails. In a failed episode, the last frame of the failing step means Recover.
+The failure keyframe still shows the previous step done, so for that step it means Continue. In
+a successful episode, the last frame means Continue; it never gives Recover, because no step
+failed. R3 balances the classes, since there are only 55 successful episodes, and it is harder:
+the same scene gives Continue for one step and Recover for the next. Every example is checked
+by eye.}
+\end{frame}
+
+% =====================================================================
+% 11. Experiment
+% =====================================================================
+\begin{frame}[t]{Is it the feedback, or just more tries?}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \tikzset{meth/.style={card, anchor=north west, text width=2.9cm, minimum height=3.2cm,
+                        font=\scriptsize}}
+  \node[meth] at (0,6.3) {%
+    {\color{navy}\rmfamily\bfseries\fontsize{30}{32}\selectfont A}\\[4pt]
+    {\color{navy}\small\bfseries One shot}\\[2pt]
+    One generated tree, used as is\\[6pt]
+    \colorbox{panel}{1 generator call}};
+  \node[meth, fill=bluetint, draw=ieee, line width=1.2pt] at (3.68,6.3) {%
+    {\color{ieee}\rmfamily\bfseries\fontsize{30}{32}\selectfont B}\\[4pt]
+    {\color{navy}\small\bfseries Critic}\\[2pt]
+    {\color{navy}Tree revised from critic feedback}\\[6pt]
+    \colorbox{card}{\color{navy}up to 3 calls + critic}};
+  \node[meth] at (7.36,6.3) {%
+    {\color{navy}\rmfamily\bfseries\fontsize{30}{32}\selectfont C}\\[4pt]
+    {\color{navy}\small\bfseries Best-of-N}\\[2pt]
+    3 trees, keeps the one with the best dev accuracy; no feedback\\[6pt]
+    \colorbox{panel}{3 calls, same dev data}};
+  \node[meth] at (11.04,6.3) {%
+    {\color{navy}\rmfamily\bfseries\fontsize{30}{32}\selectfont D}\\[4pt]
+    {\color{navy}\small\bfseries Reference}\\[2pt]
+    Hand-written conditions: what good conditions achieve\\[6pt]
+    \colorbox{panel}{not ground truth}};
+
+  \node[card, anchor=north west, text width=6.5cm, minimum height=1.3cm] at (0,2.75) {%
+    {\color{ieee}\rmfamily\bfseries\LARGE B vs A}\\[2pt]
+    {\small\color{navy} Does criticism help over a single try?}};
+  \node[anchor=north west, fill=navy, rounded corners=4pt, inner sep=6pt, text width=6.5cm,
+        minimum height=1.3cm, align=left] at (7.48,2.75) {%
+    {\color{lightblue}\rmfamily\bfseries\LARGE B vs C}\\[2pt]
+    {\small\color{light} Same budget and data: is it the feedback?}};
+
+  \node[anchor=north west, text width=14.4cm, align=left, inner sep=0, font=\scriptsize] at (0,1.0)
+    {\textbf{Balanced accuracy} on $\approx$200 test images (invalid trees and \cq{unclear} count as
+    errors) \textperiodcentered{} 3 seeds \textperiodcentered{} task-level bootstrap CIs with Holm correction};
+\end{tikzpicture}
+\note{Four methods on the same images. A is one generation; B adds the critic. The key control
+is C: the same number of generator calls and the same dev images, but no feedback; it keeps the
+tree with the best balanced accuracy on dev. If B beats A, that could just be more tries; only
+if B also beats C does the feedback matter. D uses conditions I write by hand from dev images.
+It is not ground truth, the labels are; it shows how well VisualCheck does with good
+conditions, so it separates condition errors from perception errors. The metric is balanced
+accuracy, with confidence intervals over tasks.}
+\end{frame}
+
+% =====================================================================
+% 12. Plan and setup
+% =====================================================================
+\begin{frame}[t]{13 weeks, with decision gates}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (14.4,6.4);
+  \pgfmathsetmacro{\w}{14.4/13}
+
+  % ---- Phases ----
+  \foreach \s/\e/\col/\txt/\tc in {1/2/bluetint/{Data + setup}/navy,
+                                   3/4/bluetint2/Tools/navy,
+                                   5/7/ieee/{Critic + best-of-N}/light,
+                                   8/8/navy/Freeze/light,
+                                   9/10/testblue/{Test + stats}/light,
+                                   11/13/greybar/{Writing + ROS 2 demo}/navy} {
+    \fill[\col, rounded corners=2pt] ({(\s-1)*\w+0.03},5.6) rectangle ({\e*\w-0.03},6.3);
+    \node[font=\scriptsize\bfseries, text=\tc, inner sep=0] at ({(\s-1+\e)/2*\w},5.95) {\txt};
+  }
+  \foreach \k in {1,...,13}
+    \node[font=\scriptsize, text=muted] at ({(\k-0.5)*\w},5.3) {\k};
+
+  % ---- Gates ----
+  \foreach \k/\g in {1/G0, 2/{G1 G2}, 4/G3, 8/G4} {
+    \node[diamond, fill=rec, minimum size=0.4cm, inner sep=0] at ({(\k-0.5)*\w},4.8) {};
+    \node[font=\scriptsize\bfseries, text=rec] at ({(\k-0.5)*\w},4.3) {\g};
+  }
+  \node[anchor=north west, text width=5.4cm, align=left, inner sep=0, font=\scriptsize] at (9.0,5.05)
+    {\textbf{A gate passes if:} G0 the model fits in 7 GB \textperiodcentered{}
+     G1 $\geq$150 clean test examples \textperiodcentered{}
+     G2 VisualCheck with D $\geq$0.65 on dev \textperiodcentered{}
+     G3 $\geq$90\% valid slots \textperiodcentered{}
+     G4 all methods run on dev, then freeze};
+
+  % ---- Fallbacks ----
+  \node[anchor=west, inner sep=0, font=\small\bfseries, text=navy] at (0,3.45)
+    {If a gate fails, the fallback is already fixed};
+  \foreach \x/\head/\txt in {0/{G0 \textperiodcentered{} over 7 GB VRAM}/{Lower resolution, then llama.cpp},
+                             3.66/{G3 \textperiodcentered{} slots $<$90\% valid}/{3 examples, then constrained decoding},
+                             7.32/{G2 \textperiodcentered{} VisualCheck weak}/{7B VisualCheck model for all methods},
+                             10.98/{Everything fails}/{Report it as a finding (RQ1, RQ4)}} {
+    \node[card, anchor=north west, text width=3.0cm, minimum height=1.35cm] (fbc) at (\x,3.05)
+      {{\color{rec}\scriptsize\bfseries \head}\\[3pt]{\scriptsize\color{navy} \txt}};
+    \fill[rec] (fbc.north west) rectangle ([yshift=-3pt]fbc.north east);
+  }
+
+  % ---- Local setup ----
+  \node[anchor=north west, fill=panel, rounded corners=4pt, inner sep=6pt, text width=13.98cm,
+        align=left, font=\scriptsize] at (0,1.15)
+    {\textbf{\color{navy}Local setup:} RTX 4060 Laptop GPU, 8 GB \textperiodcentered{}
+     i7-13620H, 16 GB RAM \textperiodcentered{} Ubuntu 24.04 \textperiodcentered{} ROS~2 Jazzy
+     \textperiodcentered{} BehaviorTree.CPP 4.10 \textperiodcentered{} Qwen2.5-VL-3B in 4-bit (NF4)
+     \textperiodcentered{} final run $\approx$6--8 GPU-hours};
+\end{tikzpicture}
+\note{The plan is 13 weeks, all on my laptop: an RTX 4060 with 8 GB, ROS 2 Jazzy and
+BehaviorTree.CPP. Each gate is a check at a fixed week, numbered in order. The risky parts
+come first: by week 2 I know whether the model fits in memory (G0), whether there is enough
+clean test data (G1), and whether the VisualCheck model sees well enough with good conditions
+(G2). In week 4, G3 checks that the generator's slots are valid. In week 8, G4 checks that all
+methods run on dev, and everything is frozen before any test run. Every fallback is
+decided now and applied to all methods, so nothing is tuned on the test set.}
+\end{frame}
+
+% =====================================================================
+% 13. Closing
+% =====================================================================
+{\setbeamercolor{background canvas}{bg=navy}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west, text width=14cm, align=left, inner sep=0]
+    at ([xshift=1cm,yshift=-1.0cm]current page.north west) {%
+    {\color{lightblue}\scriptsize\bfseries EXPECTED OUTCOME}\\[0.35cm]
+    {\color{light}\rmfamily\bfseries\fontsize{20}{25}\selectfont
+      We expect B to beat A. Whether B beats C is open, and a negative result is still informative.}};
+
+  \foreach \i/\txt in {0/{\texttt{bt\_replay} tool with slot compiler and parser},
+                       1/{Reproducible ViFailback benchmark},
+                       2/{ROS~2 Jazzy demo},
+                       3/{Analysis of wording, wiring and perception errors}}
+    \node[anchor=north west, fill=navy2, rounded corners=4pt, inner sep=8pt, text width=2.95cm,
+          minimum height=1.6cm, align=left, font=\small, text=light]
+      at ([xshift={1cm+\i*3.55cm},yshift=-4.4cm]current page.north west) {\txt};
+
+  \node[anchor=south west, inner sep=0, text=lightblue, font=\rmfamily\bfseries\LARGE]
+    at ([xshift=1cm,yshift=0.9cm]current page.south west) {Thank you. Questions?};
+\end{tikzpicture}
+\note{I expect the critic to beat a single try. Whether it beats best-of-N with the same budget
+is open, and either answer is useful. The deliverables are the replay tool, a reproducible
+ViFailback benchmark, a small ROS 2 demo, and the error analysis. Thank you.}
+\end{frame}
+}
+
+\end{document}

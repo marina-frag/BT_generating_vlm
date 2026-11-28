@@ -1,0 +1,37 @@
+task: pull_top_drawer_put_controller
+instruction: Use the right arm to pull the top drawer open, then use the left arm
+  to place the remote controller into the drawer, and finally close the drawer with
+  the right arm.
+subtasks:
+- 1. Move the right arm to align with the top drawer handle.
+- 2. Grasp the drawer handle with the right arm.
+- 3. Pull the drawer open with the right arm.
+- 4. Move the left arm to align with the remote controller.
+- 5. Grasp the remote controller with the left arm.
+- 6. Move the left arm to align with the open drawer.
+- 7. Release the gripper to place the remote controller into the drawer.
+- 8. Move the right arm to close the drawer.
+macro_steps:
+- step: Open the top drawer with the right arm
+  subtasks:
+  - 1
+  - 2
+  - 3
+  target: top drawer
+  destination: open
+  expected_end_state: The top drawer is open.
+- step: Place the remote controller into the top drawer with the left arm
+  subtasks:
+  - 4
+  - 5
+  - 6
+  - 7
+  target: remote controller
+  destination: inside the top drawer
+  expected_end_state: The remote controller is inside the top drawer.
+- step: Close the top drawer with the right arm
+  subtasks:
+  - 8
+  target: top drawer
+  destination: closed
+  expected_end_state: The top drawer is closed.

@@ -1,0 +1,39 @@
+task: lift_lid_and_place_cube_ep1
+instruction: Use the left arm to lift the lid off the pot. Then use the right arm
+  to grasp and place the red cube into the pot and the left arm put the lid back on
+  the pot.
+subtasks:
+- 1. Move the left arm to align with the pot lid.
+- 2. Grasp the pot lid with the left arm.
+- 3. Lift the pot lid using the left arm and move it away from the pot.
+- 4. Move the right arm to align with the red cube.
+- 5. Grasp the red cube with the right arm.
+- 6. Move the right arm to align with the pot.
+- 7. Release the gripper to place the red cube into the pot.
+- 8. Move the left arm to align with the pot again.
+- 9. Place the pot lid back on the pot using the left arm.
+macro_steps:
+- step: Lift the pot lid off the pot
+  subtasks:
+  - 1
+  - 2
+  - 3
+  target: pot lid
+  destination: lifted off the pot
+  expected_end_state: The pot lid is off the pot.
+- step: Place the red cube into the pot
+  subtasks:
+  - 4
+  - 5
+  - 6
+  - 7
+  target: red cube
+  destination: inside the pot
+  expected_end_state: The red cube is in the pot.
+- step: Place the pot lid back on the pot
+  subtasks:
+  - 8
+  - 9
+  target: pot lid
+  destination: on the pot
+  expected_end_state: The pot lid is on the pot.

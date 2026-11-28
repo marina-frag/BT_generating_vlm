@@ -1,0 +1,18 @@
+task: grab_socket_unplug_charger_ep1
+instruction: Grab the socket with the right arm and unplug the charger with the left
+  arm.
+subtasks:
+- 1. Move the right arm to approach and align with the socket.
+- 2. Grasp the socket with the right arm.
+- 3. Move the left arm to approach and align with the charger plug.
+- 4. Unplug the charger with the left arm.
+macro_steps:
+- step: Unplug the charger while holding the socket
+  subtasks:
+  - 1
+  - 2
+  - 3
+  - 4
+  target: charger
+  destination: unplugged from the socket
+  expected_end_state: the charger is unplugged from the socket

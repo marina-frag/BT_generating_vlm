@@ -1,0 +1,56 @@
+{
+  "task": "pull_top_drawer_put_controller",
+  "created_utc": "2026-11-23T22:10:04+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "pull_top_drawer_put_controller/episode_0_cam_high",
+  "source_split": "test_unseen",
+  "source_status": "successful",
+  "sheet_frames": [
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/0.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/50.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/100.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/200.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/250.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/275.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/325.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/350.jpg",
+    "annotated_data/pull_top_drawer_put_controller/frames/episode_0_cam_high/375.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the right arm to pull the top drawer open, then use the left arm to place the remote controller into the drawer, and finally close the drawer with the right arm.\n\nSubtasks:\n1. Move the right arm to align with the top drawer handle.\n2. Grasp the drawer handle with the right arm.\n3. Pull the drawer open with the right arm.\n4. Move the left arm to align with the remote controller.\n5. Grasp the remote controller with the left arm.\n6. Move the left arm to align with the open drawer.\n7. Release the gripper to place the remote controller into the drawer.\n8. Move the right arm to close the drawer.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\n  \"macro_steps\": [\n    {\n      \"step\": \"Open the top drawer with the right arm\",\n      \"subtasks\": [1, 2, 3],\n      \"target\": \"top drawer\",\n      \"destination\": \"open\",\n      \"expected_end_state\": \"The top drawer is open.\"\n    },\n    {\n      \"step\": \"Place the remote controller into the top drawer with the left arm\",\n      \"subtasks\": [4, 5, 6, 7],\n      \"target\": \"remote controller\",\n      \"destination\": \"inside the top drawer\",\n      \"expected_end_state\": \"The remote controller is inside the top drawer.\"\n    },\n    {\n      \"step\": \"Close the top drawer with the right arm\",\n      \"subtasks\": [8],\n      \"target\": \"top drawer\",\n      \"destination\": \"closed\",\n      \"expected_end_state\": \"The top drawer is closed.\"\n    }\n  ]\n}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471792-1sNplcmeO2pdNTNavdnE",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1156,
+        "completion_tokens": 1868,
+        "total_tokens": 3024,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1669,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+task: pick_orange_block_place_into_microwave
+instruction: Use the right arm to place the orange block into the bowl. Then, use the left arm to open the microwave door,
+  use the right arm to put the bowl into the microwave, and finally, close the microwave door.
+subtasks:
+- 1. Move the right arm to align with the orange block.
+- 2. Grasp the orange block with the right arm.
+- 3. Move the right arm to align with the bowl.
+- 4. Release the right gripper to place the orange block into the bowl.
+- 5. Move the left arm to align with the microwave door handle.
+- 6. Open the microwave door with the left arm.
+- 7. Move the right arm to align with the bowl.
+- 8. Grasp the bowl with the right arm.
+- 9. Move the right arm to align with the inside of the microwave.
+- 10. Release the  right gripper to place the bowl into the microwave.
+- 11. Close the microwave door with the left arm.
+macro_steps:
+- step: Place the orange block into the bowl
+  subtasks:
+  - 1
+  - 2
+  - 3
+  - 4
+  target: orange block
+  destination: bowl
+  expected_end_state: the orange block is in the bowl
+- step: Open the microwave door
+  subtasks:
+  - 5
+  - 6
+  target: microwave door
+  destination: null
+  expected_end_state: the microwave door is open
+- step: Place the bowl into the microwave
+  subtasks:
+  - 7
+  - 8
+  - 9
+  - 10
+  target: bowl
+  destination: inside of the microwave
+  expected_end_state: the bowl is in the microwave
+- step: Close the microwave door
+  subtasks:
+  - 11
+  target: microwave door
+  destination: null
+  expected_end_state: the microwave door is closed

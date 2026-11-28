@@ -1,0 +1,18 @@
+task: pick_object_place_left_box_ep1
+instruction: Use the right arm to grasp the object from the table and place it in
+  the black box on the left.
+subtasks:
+- 1. Move the right arm to approach and align with the object on the table.
+- 2. Grasp the object.
+- 3. Move the right arm to align with the black box on the left.
+- 4. Release the gripper to place the object into the black box.
+macro_steps:
+- step: Place the green object in the black box
+  subtasks:
+  - 1
+  - 2
+  - 3
+  - 4
+  target: green object
+  destination: black box
+  expected_end_state: the green object is in the black box

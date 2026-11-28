@@ -1,0 +1,56 @@
+{
+  "task": "pick_pepsi_transfer_place_plate_ep1",
+  "created_utc": "2026-11-23T22:03:49+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "pick_pepsi_transfer_place_plate_ep1/episode_0_cam_high",
+  "source_split": "dev_pool",
+  "source_status": "successful",
+  "sheet_frames": [
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/0.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/50.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/75.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/100.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/150.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/225.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/275.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/350.jpg",
+    "annotated_data/pick_pepsi_transfer_place_plate_ep1/frames/episode_0_cam_high/375.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the left arm to grasp the Pepsi can, transfer it to the right arm and then use the right arm to place it upright on the green plate.\n\nSubtasks:\n1. Move the left arm to approach and align the Pepsi can.\n2. Grasp the Pepsi can with the left arm.\n3. Move the left arm to a position for transferring the Pepsi can to the right arm.\n4. Move the right arm to approach and align the Pepsi can.\n5. Grasp the Pepsi can with the right arm.\n6. Release the Pepsi can from the left arm.\n7. Move the right arm to align with the green plate.\n8. Place the Pepsi can upright on the green plate using the right arm.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\"macro_steps\": [{\"step\": \"Grasp the Pepsi can with the left arm\", \"subtasks\": [1, 2], \"target\": \"Pepsi can\", \"destination\": \"left arm\", \"expected_end_state\": \"The Pepsi can is held by the left arm\"}, {\"step\": \"Transfer the Pepsi can to the right arm\", \"subtasks\": [3, 4, 5, 6], \"target\": \"Pepsi can\", \"destination\": \"right arm\", \"expected_end_state\": \"The Pepsi can is held by the right arm\"}, {\"step\": \"Place the Pepsi can on the green plate\", \"subtasks\": [7, 8], \"target\": \"Pepsi can\", \"destination\": \"green plate\", \"expected_end_state\": \"The Pepsi can is upright on the green plate\"}]}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471403-zr0FbiBMYJBpJZt0GDYd",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1170,
+        "completion_tokens": 2813,
+        "total_tokens": 3983,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2629,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

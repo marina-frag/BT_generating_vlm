@@ -1,0 +1,56 @@
+{
+  "task": "lift_lid_and_place_cube_ep1",
+  "created_utc": "2026-11-23T21:59:49+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "lift_lid_and_place_cube_ep1/episode_10_cam_high",
+  "source_split": "dev_pool",
+  "source_status": "successful",
+  "sheet_frames": [
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/0.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/75.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/100.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/175.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/200.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/250.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/275.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/300.jpg",
+    "annotated_data/lift_lid_and_place_cube_ep1/frames/episode_10_cam_high/357.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the left arm to lift the lid off the pot. Then use the right arm to grasp and place the red cube into the pot and the left arm put the lid back on the pot.\n\nSubtasks:\n1. Move the left arm to align with the pot lid.\n2. Grasp the pot lid with the left arm.\n3. Lift the pot lid using the left arm and move it away from the pot.\n4. Move the right arm to align with the red cube.\n5. Grasp the red cube with the right arm.\n6. Move the right arm to align with the pot.\n7. Release the gripper to place the red cube into the pot.\n8. Move the left arm to align with the pot again.\n9. Place the pot lid back on the pot using the left arm.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\"macro_steps\": [{\"step\": \"Lift the pot lid off the pot\", \"subtasks\": [1, 2, 3], \"target\": \"pot lid\", \"destination\": \"held above the pot\", \"expected_end_state\": \"The pot lid is off the pot.\"}, {\"step\": \"Place the red cube into the pot\", \"subtasks\": [4, 5, 6, 7], \"target\": \"red cube\", \"destination\": \"inside the pot\", \"expected_end_state\": \"The red cube is in the pot.\"}, {\"step\": \"Place the pot lid back on the pot\", \"subtasks\": [8, 9], \"target\": \"pot lid\", \"destination\": \"on the pot\", \"expected_end_state\": \"The pot lid is on the pot.\"}]}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471174-ZOtaW1YqFRJYqoZMRrTp",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1183,
+        "completion_tokens": 1712,
+        "total_tokens": 2895,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1536,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task": "pick_place_chem_ep1",
+  "created_utc": "2026-11-23T22:04:15+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "pick_place_chem_ep1/episode_139_cam_high",
+  "source_split": "dev_pool",
+  "source_status": "successful",
+  "sheet_frames": [
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/0.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/75.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/175.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/200.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/300.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/375.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/400.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/450.jpg",
+    "annotated_data/pick_place_chem_ep1/frames/episode_139_cam_high/500.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the left arm to pick up the vial and place it in the left empty slot on the rack. Then use the right arm to grasp the test tube and place it in the right empty slot on the rack.\n\nSubtasks:\n1. Move the left arm to approach and align the vial.\n2. Grasp the vial with the left arm.\n3. Move the left arm to align with the left empty slot on the rack.\n4. Release the gripper to place the vial into the left empty slot\n5. Move the right arm to approach and align the test tube.\n6. Grasp the test tube with the right arm.\n7. Move the right arm to align with the right empty slot on the rack.\n8. Release the gripper to place the test tube into the right empty slot.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\"macro_steps\": [{\"step\": \"Pick up the vial and place it in the left empty slot on the rack\", \"subtasks\": [1, 2, 3, 4], \"target\": \"vial\", \"destination\": \"left empty slot on the rack\", \"expected_end_state\": \"the vial is in the left empty slot on the rack\"}, {\"step\": \"Pick up the test tube and place it in the right empty slot on the rack\", \"subtasks\": [5, 6, 7, 8], \"target\": \"test tube\", \"destination\": \"right empty slot on the rack\", \"expected_end_state\": \"the test tube is in the right empty slot on the rack\"}]}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471434-KyNO64rOGll8dfszxvZq",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1180,
+        "completion_tokens": 2419,
+        "total_tokens": 3599,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2265,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

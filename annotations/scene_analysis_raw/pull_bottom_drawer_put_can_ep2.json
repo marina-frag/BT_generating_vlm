@@ -1,0 +1,55 @@
+{
+  "task": "pull_bottom_drawer_put_can_ep2",
+  "created_utc": "2026-11-23T22:09:11+00:00",
+  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "temperature": 0,
+  "seed": 0,
+  "source_episode": "pull_bottom_drawer_put_can_ep2/episode_10_cam_high",
+  "source_split": "dev_pool",
+  "source_status": "failed",
+  "sheet_frames": [
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/0.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/25.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/50.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/70_avoid_keyframe.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/75.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/96_correct_keyframe.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/100.jpg",
+    "annotated_data/pull_bottom_drawer_put_can_ep2/frames/episode_10_cam_high/103.jpg"
+  ],
+  "valid": true,
+  "attempts": [
+    {
+      "prompt": "You are preparing an evaluation dataset for a dual-arm robot.\n\nThe image is a 3x3 sheet of head-camera frames from one recording of the task, in chronological order (numbers 1-9). Use it only to identify the objects and the scene. The recording may not complete the task, so the instruction and the subtask list define the goal.\n\nInstruction: Use the left arm to pull the bottom drawer open, then use the right arm to place the can on the table into the drawer, and finally close the drawer with the left arm.\n\nSubtasks:\n1. Move the left arm to align with the bottom drawer handle.\n2. Grasp the drawer handle with the left arm.\n3. Pull the drawer open with the left arm.\n4. Move the right arm to align with the can on the table.\n5. Grasp the can with the right arm.\n6. Move the right arm to align with the open drawer.\n7. Release the gripper to place the can into the drawer.\n8. Move the left arm to close the drawer.\n\nGroup the subtasks into macro-steps.\n\nRules:\n1. A macro-step ends in an object state that a person can verify from one head-camera image, such as \"the cup is on the shelf\" or \"the drawer is open\".\n2. Arm motions such as approaching, aligning, or grasping are not macro-steps on their own. Group them with the step whose end state they help achieve.\n3. Start a new macro-step only when a new verifiable object state is achieved. Do not split or merge steps for any other reason.\n4. Every subtask number must appear exactly once, in increasing order, with no gaps.\n5. Describe objects by their visible appearance and use the names from the instruction.\n6. expected_end_state is one short sentence about objects only. Do not mention the robot's arm unless the task requires it.\n\nReturn only this JSON:\n{\"macro_steps\": [{\"step\": \"short imperative description\", \"subtasks\": [1, 2], \"target\": \"object moved or changed\", \"destination\": \"where it ends up, or null\", \"expected_end_state\": \"short sentence\"}]}",
+      "response_text": "{\"macro_steps\": [{\"step\": \"Open the bottom drawer with the left arm\", \"subtasks\": [1, 2, 3], \"target\": \"bottom drawer\", \"destination\": null, \"expected_end_state\": \"The bottom drawer is open.\"}, {\"step\": \"Place the can into the drawer with the right arm\", \"subtasks\": [4, 5, 6, 7], \"target\": \"can\", \"destination\": \"inside the drawer\", \"expected_end_state\": \"The can is inside the drawer.\"}, {\"step\": \"Close the bottom drawer with the left arm\", \"subtasks\": [8], \"target\": \"bottom drawer\", \"destination\": null, \"expected_end_state\": \"The bottom drawer is closed.\"}]}",
+      "errors": [],
+      "finish_reason": "stop",
+      "response_id": "gen-1795471736-bMpRgo8Nk02k92PzxrUl",
+      "model_used": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 1158,
+        "completion_tokens": 2000,
+        "total_tokens": 3158,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1837,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ]
+}

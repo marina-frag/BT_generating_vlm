@@ -1,0 +1,15 @@
+task: pull_open_drawer
+instruction: Use the left arm to pull open the top drawer.
+subtasks:
+- 1. Move the left arm to approach and align with the top drawer handle.
+- 2. Grasp the top drawer handle with the left arm.
+- 3. Pull the top drawer open using the left arm.
+macro_steps:
+- step: Pull the top drawer open using the left arm
+  subtasks:
+  - 1
+  - 2
+  - 3
+  target: top drawer
+  destination: null
+  expected_end_state: The top drawer is open.

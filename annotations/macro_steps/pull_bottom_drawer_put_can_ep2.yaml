@@ -1,0 +1,37 @@
+task: pull_bottom_drawer_put_can_ep2
+instruction: Use the left arm to pull the bottom drawer open, then use the right arm
+  to place the can on the table into the drawer, and finally close the drawer with
+  the left arm.
+subtasks:
+- 1. Move the left arm to align with the bottom drawer handle.
+- 2. Grasp the drawer handle with the left arm.
+- 3. Pull the drawer open with the left arm.
+- 4. Move the right arm to align with the can on the table.
+- 5. Grasp the can with the right arm.
+- 6. Move the right arm to align with the open drawer.
+- 7. Release the gripper to place the can into the drawer.
+- 8. Move the left arm to close the drawer.
+macro_steps:
+- step: Open the bottom drawer with the left arm
+  subtasks:
+  - 1
+  - 2
+  - 3
+  target: bottom drawer
+  destination: null
+  expected_end_state: The bottom drawer is open.
+- step: Place the can into the drawer with the right arm
+  subtasks:
+  - 4
+  - 5
+  - 6
+  - 7
+  target: can
+  destination: inside the drawer
+  expected_end_state: The can is inside the drawer.
+- step: Close the bottom drawer with the left arm
+  subtasks:
+  - 8
+  target: bottom drawer
+  destination: null
+  expected_end_state: The bottom drawer is closed.

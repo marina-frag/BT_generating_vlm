@@ -1,0 +1,210 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+% Μείωση κενού πάνω/κάτω από float στο πάνω/κάτω μέρος της σελίδας
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt} % Για πίνακες 2 στηλών (table*)
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}    % Για πίνακες 1 στήλης (table)
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}        % Κενό ανάμεσα σε διαδοχικά floats
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}       % Κενό αν ο πίνακας είναι μέσα στο κείμενο [h]
+\begin{document}
+
+\title{Can Small VLMs Write Useful Visual Conditions for Behavior Trees?}
+
+\author{\IEEEauthorblockN{Marina Fragkouli}
+\IEEEauthorblockA{Artificial Intelligence and Learning Systems Laboratory, NTUA, Zografou, Athens, Greece \\ marina.frag3@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+A valid Behavior Tree (BT) still decides wrongly if its visual conditions do not test whether a step succeeded, or are wired to the wrong branch. A local Qwen2.5-VL-3B (4-bit, no fine-tuning) fills condition, polarity and composition slots that a script compiles into ROS 2-compatible BehaviorTree.CPP XML, so every tree is valid. Decisions are scored on eye-checked ViFailback images. A critic revises each tree from its decisions on development images and a parser-computed truth table, and is compared with an equal-budget best-of-N.
+\end{abstract}
+
+\begin{IEEEkeywords}
+behavior trees, vision-language models, ROS 2, failure detection
+\end{IEEEkeywords}
+
+\section{Introduction and Motivation}
+Behavior Trees organise robot behaviour in ROS 2 (Nav2 runs on BehaviorTree.CPP), but a tree is only as smart as the conditions that choose its branches. Wake et al.\ \cite{b1} drove a BT with model-written visual conditions, corrected by a human; we take their condition nodes and \texttt{VisualCheck} prompt and replace the human with a critic. Izzo et al.\ \cite{b2} obtained valid BehaviorTree.CPP trees from small VLMs only after fine-tuning; we take their teacher-based data preparation and restricted nodes, and avoid syntax errors with a constrained output instead of training.
+
+After each step a robot must \emph{continue} if the sub-goal was reached and \emph{request recovery} if not. For ``place the orange block into the bowl'', the check ``the block is visible'' does not confirm success: in ViFailback episode 62 the block lies next to the bowl. Worse, ``the block is outside the bowl'' is a correct question, but wiring its \texttt{True} to \texttt{ContinueTask} inverts every decision. We ask whether a critic improves these decisions without training, and whether gains come from its feedback or only from extra calls. Theme: \emph{Multimodal and Vision-Language Models}; we also test whether decisions rest on visual evidence.
+
+\begin{table*}[t]
+\caption{How each step of the methodology is verified}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.15\textwidth}|p{0.52\textwidth}|p{0.26\textwidth}|}
+\hline
+\textbf{Step} & \textbf{Check} & \textbf{Pass criterion} \\
+\hline
+Scene Analysis \cite{b2} & Validator script; every YAML and frame sheet inspected by eye & Subtasks in one macro-step, in order \\
+\hline
+Labels R1--R3 & Audit of every dev/test example (reject only); second annotator on 20\% of test & G1: $\geq$150 test examples; $\kappa$ \\
+\hline
+Leakage & Hashed names; test IDs frozen by SHA-256 (week 2); prompt logs searched & No test ID in any prompt \\
+\hline
+Augmentation \cite{b2} & Equivalent variants replayed in \texttt{bt\_replay}; paraphrases and D variants inspected by eye & Same decisions on dev images \\
+\hline
+\texttt{VisualCheck} model \cite{b1} & Hand-written conditions (D) on dev; AUROC; paraphrase consistency & G2: dev bal.\ accuracy $\geq$0.65 \\
+\hline
+Parser, compiler, \texttt{bt\_replay} & Unit tests: valid/invalid JSON slots and XML; compiled trees under all yes/no inputs & 100\% expected branches \\
+\hline
+Critic & Inputs logged; revisions labelled fixed / broke / unchanged / invalid & Only dev IDs seen \\
+\hline
+Protocol & Prompts, metrics and tests fixed in a git tag (week 8) & Tag precedes all test logs \\
+\hline
+\end{tabular}
+\label{tab:verify}
+\end{center}
+\end{table*}
+
+\section{Background}
+\textit{Behavior Trees} are rooted trees ticked from the root; each node returns \textsc{Success}, \textsc{Failure} or \textsc{Running}. \texttt{Sequence} stops at the first failure (all must hold), \texttt{Fallback} at the first success (try alternatives), \texttt{Inverter} flips a result, and leaves are actions or conditions. A tree that loads in BehaviorTree.CPP, the de facto ROS 2 BT engine \cite{b10}, runs on a ROS 2 robot unchanged. A \texttt{VisualCheck} leaf takes an image and a condition text; the \emph{recovery branch} ends in \texttt{RequestRecovery} (no recovery is executed).
+
+\section{Related Work}
+Table~\ref{tab:take} lists what we take from the two base papers \cite{b1,b2}. Self-correction without an external signal often fails \cite{b3,b4}, so our critic uses an execution signal and faces an equal-information best-of-N. Unlike failure detectors \cite{b5,b6,b7} and fine-tuned generators \cite{b8}, we study condition wording and wiring under a fixed \texttt{VisualCheck} model.
+
+\begin{table}[htbp]
+\caption{What is taken from each base paper}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.42\linewidth}|p{0.50\linewidth}|}
+\hline
+\textbf{Taken} & \textbf{Adaptation here} \\
+\hline
+\multicolumn{2}{|l|}{\textit{Wake et al. \cite{b1}: execution}} \\
+\hline
+Free-form \texttt{VisualCheck} nodes in a fixed VLM prompt & BehaviorTree.CPP XML; local 3B model; yes/no/unclear logits \\
+\hline
+Feedback loop on the tree (human) & Automatic critic using dev images \\
+\hline
+\multicolumn{2}{|l|}{\textit{Izzo et al. \cite{b2}: data preparation}} \\
+\hline
+3$\times$3 frame sheet (MobileNetV2, K-center greedy) & Applied to ViFailback episodes \\
+\hline
+Teacher Scene Analysis + validator & Macro-steps; eye-checked, never labels \\
+\hline
+Structural/lexical augmentation & Dev checks; controlled wording test (RQ4) \\
+\hline
+Analysis-then-tree; restricted nodes & Analysis, then JSON slots compiled to XML; 6-node library \\
+\hline
+\multicolumn{2}{|l|}{\textit{Not taken:} teacher output as truth; QLoRA (supplementary only)} \\
+\hline
+\end{tabular}
+\label{tab:take}
+\end{center}
+\end{table}
+
+\section{Research Questions and Contributions}
+\textbf{RQ1:} Does a small local VLM produce relevant, correctly wired conditions, and how often is its free-form XML valid? \textbf{RQ2:} Does critic feedback improve continue/recover decisions over one generation? \textbf{RQ3:} Does the gain survive best-of-N with the same dev data and budget? \textbf{RQ4:} Which errors come from wording/wiring and which from perception, and how much do wording alone and the image itself matter?
+\textit{Deliverables:} \texttt{bt\_replay} with slot compiler and parser, a ROS 2 Jazzy demo, a reproducible ViFailback benchmark, and the analysis.
+
+\section{Data, $X$, $y$ and Ground Truth}
+Nothing is trained; $X,y$ define evaluation only. ViFailback labels episodes (success, failure subtask, failure keyframe), not images; benchmark: 506 episodes, 28 tasks; train: 4,705 episodes, 104 tasks.
+\begin{equation}
+X_i=(g_i,I_i),\quad y_i=\begin{cases}\textsc{Recover} & g_i \text{ failed} \rightarrow \texttt{RequestRecovery}\\ \textsc{Continue} & g_i \text{ achieved} \rightarrow \texttt{ContinueTask}\end{cases}
+\end{equation}
+$g_i$ is a macro-step with a visible end state, $I_i$ a head-camera frame; one tree is generated per (task, macro-step).
+\textit{Preparation (after \cite{b2}).} (a)~K-center greedy picks 9 distinct frames per episode into a sheet. (b)~The teacher (Nemotron 3.5 Super VL) turns sheet, instruction and subtask list into YAML macro-steps with expected end states, which only seed the hand-written conditions of D. (c)~Labels: R1 failed episode, failing macro-step, last frame, $y{=}\textsc{Recover}$; R2 successful episode, last macro-step, last frame, $y{=}\textsc{Continue}$; R3 failed episode, preceding macro-step, failure keyframe, $y{=}\textsc{Continue}$. (d)~Structural augmentation rewrites reference trees into equivalent variants (\texttt{Inverter}, swapped branches); lexical augmentation paraphrases conditions. Unlike \cite{b2}, everything is checked by eye (Table~\ref{tab:verify}).
+\textit{Splits.} Dev: train split, $\approx$200 balanced; Test: benchmark, $\approx$100 failures/100 successes; Test-unseen: 5 benchmark-only tasks. No ground-truth XML exists, so we score validity and decisions.
+
+
+\section{Methodology}
+Qwen2.5-VL-3B \cite{b9} (NF4, $\approx$3--4 GB VRAM) plays generator, critic and \texttt{VisualCheck} model via separate prompts. The generator outputs a short analysis \cite{b2}, then JSON slots: $\leq$3 condition texts, each one's polarity and their composition (all/any). A script compiles them into XML with only \texttt{Sequence}, \texttt{Fallback}, \texttt{Inverter}, \texttt{VisualCheck}, \texttt{ContinueTask}, \texttt{RequestRecovery}; wording, composition and polarity stay the model's choice. A parser checks slots, XML and BehaviorTree.CPP loading; nothing is repaired. A separate free-XML run measures raw validity for RQ1. The \texttt{VisualCheck} model reads yes/no/unclear logits from a fixed prompt \cite{b1}.
+\textit{Critic.} The candidate runs on dev images of its (task, macro-step). The parser adds the tree's truth table ($\leq$8 yes/no rows) and error messages, so wiring is read, not guessed; it adds no information that C lacks. The critic judges relevance and answerability from decisions and dev labels, returning JSON feedback for $\leq$2 revisions.
+\textit{Execution.} \texttt{bt\_replay} ticks each tree per image with cached \texttt{VisualCheck} model answers. In the ROS 2 demo, a \texttt{/visual\_check} service hosts the model and mock actions log decisions, which must match \texttt{bt\_replay}. ``Unclear'' counts as abstention.
+
+\section{Experimental Design}
+Over 3 sampling seeds: \textbf{A} one generation; \textbf{B} critic; \textbf{C} best-of-N by dev accuracy ($N$ = generator calls of B); \textbf{D} hand-written reference. A--C share candidate \#1 (paired), and B, C see the same dev data. The primary metric is balanced accuracy $\frac12(\mathrm{rec}_{R}+\mathrm{rec}_{C})$ (per-class recall), invalid trees and abstentions counted as errors; also validity, recovery recall, coverage, AUROC, latency and VRAM. B$-$A and B$-$C use Holm correction and task-level cluster bootstrap CIs ($\approx$28 tasks). For RQ4, an error where D is correct is a condition error, otherwise a perception error; 30 blind-rated conditions complement this. \textit{Wording:} accuracy per condition tag (end state, negation, checks; association only), and D conditions changed in one aspect (paraphrase, negation+\texttt{Inverter}, visibility only) on the same test images (cause). A grounding check reruns D on blank and mismatched images; unchanged answers reveal language priors.
+
+\section{Feasibility and Schedule}
+RTX 4060 Laptop 8 GB, 16 GB RAM, ROS 2 Jazzy. The plan fits 13 weeks (Table~\ref{tab:sched}). The final run ($\approx$1,500 calls, $\approx$14,000 image checks) takes $\approx$6--8 GPU-hours. Results come from \texttt{bt\_replay}, so ROS 2 is only a demo. Full implementation starts if G0--G2 pass by week 2. Fallbacks (Table~\ref{tab:fallback}) are fixed in advance and applied on dev, before the freeze, to all methods.
+
+\begin{table}[htbp]
+\caption{Fallback plan if the local model fails}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.30\linewidth}|p{0.62\linewidth}|}
+\hline
+\textbf{Trigger (on dev)} & \textbf{Action, in order} \\
+\hline
+G0: $>$7 GB VRAM & Lower resolution; then llama.cpp GGUF \\
+\hline
+G3 (wk 4): slots valid $<$90\% & 3 examples; then grammar-constrained decoding \\
+\hline
+Free XML $\approx$0\% valid & Reported as RQ1 finding \cite{b2} \\
+\hline
+A $\leq$0.55, D passes G2 & Generator/critic: Qwen2.5-VL-7B or Qwen3-VL-4B \\
+\hline
+G2: D $<$0.65 & 7B \texttt{VisualCheck} model for all; then two frames \\
+\hline
+All fail & RQ1/RQ4 findings; QLoRA as extension (supp.) \\
+\hline
+\end{tabular}
+\label{tab:fallback}
+\end{center}
+\end{table}
+
+
+\begin{table}[htbp]
+\caption{Schedule and decision gates}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|p{0.12\linewidth}|p{0.54\linewidth}|p{0.25\linewidth}|}
+\hline
+\textbf{Week} & \textbf{Work} & \textbf{Decision Gate} \\
+\hline
+1 & Setup, model test, data, rules R1--R3 & G0: $<$7 GB \\
+\hline
+2 & Scene Analysis, audit, splits, D on dev & G1, G2 \\
+\hline
+3 & Slot schema, compiler, parser, \texttt{bt\_replay} & \\
+\hline
+4 & Generator, A end to end; writing starts & G3: slot validity \\
+\hline
+5--6 & Critic (B), best-of-N (C) & \\
+\hline
+7 & Dev runs, cost logging & \\
+\hline
+8 & Protocol freeze, incl.\ D variants & G4: all on dev \\
+\hline
+9 & Test runs (3 seeds) & \\
+\hline
+10 & Statistics, RQ4, wording and grounding tests, rating & \\
+\hline
+11--12 & Writing; ROS 2 demo if time & \\
+\hline
+13 & Buffer, presentation & \\
+\hline
+\end{tabular}
+\label{tab:sched}
+\end{center}
+\end{table}
+
+\section{Outcomes, Limitations and Extensions}
+We expect B $>$ A; B vs C is open \cite{b4}. Limits: offline images, one lab, $\approx$28 tasks, one model in three roles, and a small BT space without loops: we study its building block, the decision after each step. Extensions: loops (\texttt{RetryUntilSuccessful}), a stronger critic, QLoRA \cite{b2}, and recovery on a robot such as TIAGo.
+
+\begin{thebibliography}{00}
+\bibitem{b1} N. Wake, A. Kanehira, J. Takamatsu, K. Sasabuchi, and K. Ikeuchi, ``VLM-driven behavior tree for context-aware task planning,'' arXiv:2501.03968, Jan. 2025, doi: 10.48550/arXiv.2501.03968.
+\bibitem{b2} R. A. Izzo, C. Battistini, G. Bardaro, and M. Matteucci, ``Multimodal behavior tree generation: A small vision-language model for robot task planning,'' arXiv:2603.06084, 2026.
+\bibitem{b3} A. Madaan \textit{et al.}, ``Self-Refine: Iterative refinement with self-feedback,'' in \textit{Proc. NeurIPS}, 2023.
+\bibitem{b4} J. Huang \textit{et al.}, ``Large language models cannot self-correct reasoning yet,'' in \textit{Proc. ICLR}, 2024.
+\bibitem{b5} Z. Liu, A. Bahety, and S. Song, ``REFLECT: Summarizing robot experiences for failure explanation and correction,'' in \textit{Proc. CoRL}, 2023.
+\bibitem{b6} J. Duan \textit{et al.}, ``AHA: A vision-language-model for detecting and reasoning over failures in robotic manipulation,'' arXiv:2410.00371, 2024.
+\bibitem{b7} ``Diagnose, correct, and learn from manipulation failures via visual symbols (ViFailback),'' in \textit{Proc. CVPR}, 2026. Dataset: huggingface.co/datasets/sii-rhos-ai/ViFailback-Dataset.
+\bibitem{b8} R. A. Izzo, G. Bardaro, and M. Matteucci, ``BTGenBot: Behavior tree generation for robotic tasks with lightweight LLMs,'' in \textit{Proc. IEEE/RSJ IROS}, 2024.
+\bibitem{b9} S. Bai \textit{et al.}, ``Qwen2.5-VL technical report,'' arXiv:2502.13923, 2025.
+\bibitem{b10} S. Macenski, T. Foote, B. Gerkey, C. Lalancette, and W. Woodall, ``Robot Operating System 2: Design, architecture, and uses in the wild,'' \textit{Science Robotics}, vol. 7, no. 66, 2022.
+\end{thebibliography}
+
+\end{document}
