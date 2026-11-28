@@ -1,0 +1,28 @@
+{"task": "grab_socket_unplug_charger_ep1", "decision": "ok", "n_macro_steps": 1, "note": "", "annotator": "mf", "date": "2026-11-28T13:19:42+00:00"}
+{"task": "lift_lid_and_place_cube_ep1", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T13:29:10+00:00"}
+{"task": "pick_marker_draw_cross_ep1", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T13:50:24+00:00"}
+{"task": "pick_marker_draw_cross_ep2", "decision": "edited", "n_macro_steps": 3, "note": "same as ep1; source episode fails at grasp (marker stays in cup).", "annotator": "mf", "date": "2026-11-28T13:57:20+00:00"}
+{"task": "pick_mouse_place_laptop", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T14:02:43+00:00"}
+{"task": "pick_object_place_left_box_ep1", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T14:10:43+00:00"}
+{"task": "pick_object_place_left_box_ep2", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T14:13:03+00:00"}
+{"task": "pick_orange_block_place_into_microwave", "decision": "edited", "n_macro_steps": 6, "note": "", "annotator": "mf", "date": "2026-11-28T14:17:29+00:00"}
+{"task": "pick_pen_transfer_plate", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:19:46+00:00"}
+{"task": "pick_pepsi_transfer_place_plate_ep1", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:22:58+00:00"}
+{"task": "pick_place_chem_ep1", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T14:26:12+00:00"}
+{"task": "pick_place_chem_ep2", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T14:34:02+00:00"}
+{"task": "pick_plate_from_drawer_put_pink_cube_ep1", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T14:36:40+00:00"}
+{"task": "pick_tape_thread_marker", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T14:39:10+00:00"}
+{"task": "place_block_into_drawer", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:41:32+00:00"}
+{"task": "place_spoon_drawer_push", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:43:40+00:00"}
+{"task": "pour_sausage_into_pot", "decision": "edited", "n_macro_steps": 5, "note": "", "annotator": "mf", "date": "2026-11-28T14:46:02+00:00"}
+{"task": "pour_water_transparent_cup_ep1", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:52:56+00:00"}
+{"task": "pour_water_transparent_cup_ep2", "decision": "edited", "n_macro_steps": 3, "note": "", "annotator": "mf", "date": "2026-11-28T14:55:33+00:00"}
+{"task": "pull_bottom_drawer_put_can_ep1", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T14:58:41+00:00"}
+{"task": "pull_bottom_drawer_put_can_ep2", "decision": "edited", "n_macro_steps": 4, "note": "same as ep1; source ep fails to open drawer.", "annotator": "mf", "date": "2026-11-28T15:02:34+00:00"}
+{"task": "pull_open_drawer", "decision": "edited", "n_macro_steps": 1, "note": "single step; grasp handle has no visible state.", "annotator": "mf", "date": "2026-11-28T15:03:53+00:00"}
+{"task": "pull_top_drawer_put_controller", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T15:09:12+00:00"}
+{"task": "put_doll_pink_plate_stapler_purple_plate_ep1", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T15:11:40+00:00"}
+{"task": "put_mouse_basket_from_tray_ep1", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T15:14:07+00:00"}
+{"task": "stack_cup_cola", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T15:19:55+00:00"}
+{"task": "stack_three_color_cubes_ep1", "decision": "edited", "n_macro_steps": 2, "note": "", "annotator": "mf", "date": "2026-11-28T15:22:33+00:00"}
+{"task": "stack_three_color_cubes_ep2", "decision": "edited", "n_macro_steps": 4, "note": "", "annotator": "mf", "date": "2026-11-28T15:23:40+00:00"}

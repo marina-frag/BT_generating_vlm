@@ -13,25 +13,22 @@ subtasks:
 - 8. Move the right arm to close the drawer.
 macro_steps:
 - step: Open the top drawer with the right arm
-  subtasks:
-  - 1
-  - 2
-  - 3
+  subtasks: [1, 2, 3]
   target: top drawer
-  destination: open
+  destination: null
   expected_end_state: The top drawer is open.
-- step: Place the remote controller into the top drawer with the left arm
-  subtasks:
-  - 4
-  - 5
-  - 6
-  - 7
+- step: Pick up the remote controller with the left arm
+  subtasks: [4, 5]
+  target: remote controller
+  destination: null
+  expected_end_state: The remote controller is lifted off the table.
+- step: Place the remote controller into the top drawer
+  subtasks: [6, 7]
   target: remote controller
   destination: inside the top drawer
   expected_end_state: The remote controller is inside the top drawer.
 - step: Close the top drawer with the right arm
-  subtasks:
-  - 8
+  subtasks: [8]
   target: top drawer
-  destination: closed
+  destination: null
   expected_end_state: The top drawer is closed.

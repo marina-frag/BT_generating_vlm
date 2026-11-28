@@ -11,21 +11,23 @@ subtasks:
 - 7. Move the left arm to align with the pink block on the table.
 - 8. Release the gripper to place the blue block onto the pink block.
 macro_steps:
+- step: Pick up the pink block from the drawer
+  subtasks: [1, 2]
+  target: pink block
+  destination: null
+  expected_end_state: The pink block is lifted off the drawer.
 - step: Place the pink block on the table
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: pink block
   destination: table
   expected_end_state: The pink block is on the table.
+- step: Pick up the blue block
+  subtasks: [5, 6]
+  target: blue block
+  destination: null
+  expected_end_state: The blue block is lifted off the table.
 - step: Place the blue block on the pink block
-  subtasks:
-  - 5
-  - 6
-  - 7
-  - 8
+  subtasks: [7, 8]
   target: blue block
   destination: pink block
   expected_end_state: The blue block is on the pink block.

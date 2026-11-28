@@ -12,21 +12,23 @@ subtasks:
 - 7. Move the right arm to align with the purple cup in the blue bowl.
 - 8. Release the gripper to place the red coke can into the purple cup.
 macro_steps:
-- step: Pick up the purple cup and place it in the blue bowl
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+- step: Pick up the purple cup with the left arm
+  subtasks: [1, 2]
+  target: purple cup
+  destination: null
+  expected_end_state: The purple cup is lifted off the table.
+- step: Place the purple cup in the blue bowl
+  subtasks: [3, 4]
   target: purple cup
   destination: blue bowl
   expected_end_state: The purple cup is in the blue bowl.
-- step: Pick up the red coke can and place it in the purple cup
-  subtasks:
-  - 5
-  - 6
-  - 7
-  - 8
+- step: Pick up the red coke can with the right arm
+  subtasks: [5, 6]
+  target: red coke can
+  destination: null
+  expected_end_state: The red coke can is lifted off the table.
+- step: Place the red coke can into the purple cup
+  subtasks: [7, 8]
   target: red coke can
   destination: purple cup
   expected_end_state: The red coke can is in the purple cup.

@@ -8,12 +8,13 @@ subtasks:
   the table.
 - 4. Thread the tape's central hole through the upright marker.
 macro_steps:
+- step: Pick up the tape
+  subtasks: [1, 2]
+  target: tape
+  destination: null
+  expected_end_state: The tape is lifted off the table.
 - step: Thread the tape onto the upright marker
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: tape
   destination: around the upright marker
-  expected_end_state: the upright marker passes through the tape's central hole
+  expected_end_state: The upright marker passes through the tape's central hole.

@@ -14,29 +14,28 @@ subtasks:
 - 10. Place the lid on the pot with the right arm.
 - 11. Release the lid with the right arm.
 macro_steps:
+- step: Pick up the plate with the sausages
+  subtasks: [1, 2]
+  target: plate
+  destination: null
+  expected_end_state: The plate is lifted off the table.
 - step: Pour the sausages from the plate into the pot
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: sausages
   destination: pot
   expected_end_state: The sausages are in the pot.
 - step: Place the plate on the table
-  subtasks:
-  - 5
-  - 6
+  subtasks: [5, 6]
   target: plate
   destination: table
   expected_end_state: The plate is on the table.
+- step: Pick up the lid
+  subtasks: [7, 8]
+  target: lid
+  destination: null
+  expected_end_state: The lid is lifted off the table.
 - step: Place the lid on the pot
-  subtasks:
-  - 7
-  - 8
-  - 9
-  - 10
-  - 11
+  subtasks: [9, 10, 11]
   target: lid
   destination: pot
   expected_end_state: The lid is on the pot.

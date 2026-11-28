@@ -11,21 +11,18 @@ subtasks:
 - 7. Move the right arm to align with the green cup.
 - 8. Release the marker into the green cup.
 macro_steps:
-- step: Draw a black cross mark on the table with the marker
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
+- step: Grasp the marker from the green cup
+  subtasks: [1, 2]
   target: marker
-  destination: table
-  expected_end_state: a black cross mark is on the table
+  destination: null
+  expected_end_state: The marker is out of the green cup.
+- step: Draw a black cross mark on the table.
+  subtasks: [3, 4, 5, 6]
+  target: table
+  destination: null
+  expected_end_state: A black cross mark is on the table.
 - step: Put the marker into the green cup
-  subtasks:
-  - 7
-  - 8
+  subtasks: [7, 8]
   target: marker
   destination: green cup
-  expected_end_state: the marker is in the green cup
+  expected_end_state: The marker is in the green cup.

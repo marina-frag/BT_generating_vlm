@@ -12,21 +12,23 @@ subtasks:
 - 7. Move the right arm to align with the green cube.
 - 8. Release the red cube to place it on top of the green cube.
 macro_steps:
+- step: Pick up the green cube with the left arm
+  subtasks: [1, 2]
+  target: green cube
+  destination: null
+  expected_end_state: The green cube is lifted off the table.
 - step: Stack the green cube on the blue cube
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: green cube
   destination: on top of the blue cube
-  expected_end_state: the green cube is on top of the blue cube
+  expected_end_state: The green cube is on top of the blue cube.
+- step: Pick up the red cube with the right arm
+  subtasks: [5, 6]
+  target: red cube
+  destination: null
+  expected_end_state: The red cube is lifted off the table.
 - step: Place the red cube on the green cube
-  subtasks:
-  - 5
-  - 6
-  - 7
-  - 8
+  subtasks: [7, 8]
   target: red cube
   destination: on top of the green cube
-  expected_end_state: the red cube is on top of the green cube
+  expected_end_state: The red cube is on top of the green cube.

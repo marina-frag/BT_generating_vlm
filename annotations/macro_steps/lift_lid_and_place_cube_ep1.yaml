@@ -19,8 +19,8 @@ macro_steps:
   - 2
   - 3
   target: pot lid
-  destination: lifted off the pot
-  expected_end_state: The pot lid is off the pot.
+  destination: held by the left arm, to the left of the pot, held in air not placed on table
+  expected_end_state: The pot lid is off the pot and the pot opening is uncovered.
 - step: Place the red cube into the pot
   subtasks:
   - 4

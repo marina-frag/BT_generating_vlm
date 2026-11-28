@@ -12,21 +12,23 @@ subtasks:
 - 7. Move the right arm to align with the right empty slot on the rack.
 - 8. Release the gripper to place the test tube into the right empty slot.
 macro_steps:
-- step: Pick up the vial and place it in the left empty slot on the rack
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+- step: Pick up the vial with the left arm
+  subtasks: [1, 2]
+  target: vial
+  destination: null
+  expected_end_state: The vial is lifted off the table.
+- step: Place the vial in the left empty slot on the rack
+  subtasks: [3, 4]
   target: vial
   destination: left empty slot on the rack
   expected_end_state: The vial is in the left empty slot on the rack.
-- step: Pick up the test tube and place it in the right empty slot on the rack
-  subtasks:
-  - 5
-  - 6
-  - 7
-  - 8
+- step: Pick up the test tube with the right arm
+  subtasks: [5, 6]
+  target: test tube
+  destination: null
+  expected_end_state: The test tube is out of the clear cup.
+- step: Place the test tube in the right empty slot on the rack
+  subtasks: [7, 8]
   target: test tube
   destination: right empty slot on the rack
   expected_end_state: The test tube is in the right empty slot on the rack.

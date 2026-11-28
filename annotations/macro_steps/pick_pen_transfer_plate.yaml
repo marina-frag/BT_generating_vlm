@@ -10,20 +10,18 @@ subtasks:
 - 6. Move the right arm to align with the blue plate.
 - 7. Place the pen into the blue plate.
 macro_steps:
+- step: Pick up the pen with the left arm
+  subtasks: [1, 2]
+  target: pen
+  destination: null
+  expected_end_state: The pen is lifted off the table.
 - step: Transfer the pen to the right arm
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
+  subtasks: [3, 4, 5]
   target: pen
   destination: right arm
-  expected_end_state: the pen is held by the right arm and not by the left arm
+  expected_end_state: The pen is held by the right arm and not by the left arm.
 - step: Place the pen in the blue plate
-  subtasks:
-  - 6
-  - 7
+  subtasks: [6, 7]
   target: pen
   destination: blue plate
-  expected_end_state: the pen is in the blue plate
+  expected_end_state: The pen is in the blue plate.

@@ -13,25 +13,22 @@ subtasks:
 - 8. Move the left arm to close the drawer.
 macro_steps:
 - step: Pull the bottom drawer open
-  subtasks:
-  - 1
-  - 2
-  - 3
+  subtasks: [1, 2, 3]
   target: bottom drawer
-  destination: open
+  destination: null
   expected_end_state: The bottom drawer is open.
+- step: Pick up the can from the table
+  subtasks: [4, 5]
+  target: can
+  destination: null
+  expected_end_state: The can is lifted off the table.
 - step: Place the can into the drawer
-  subtasks:
-  - 4
-  - 5
-  - 6
-  - 7
+  subtasks: [6, 7]
   target: can
   destination: inside the bottom drawer
   expected_end_state: The can is in the bottom drawer.
 - step: Close the bottom drawer
-  subtasks:
-  - 8
+  subtasks: [8]
   target: bottom drawer
-  destination: closed
+  destination: null
   expected_end_state: The bottom drawer is closed.

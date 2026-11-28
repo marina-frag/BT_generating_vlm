@@ -11,21 +11,23 @@ subtasks:
 - 7. Move the right arm to align with the purple plate.
 - 8. Release the right gripper to place the blue stapler into the purple plate.
 macro_steps:
+- step: Pick up the yellow doll with the left arm
+  subtasks: [1, 2]
+  target: yellow doll
+  destination: null
+  expected_end_state: The yellow doll is lifted off the table.
 - step: Place the yellow doll into the pink plate
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: yellow doll
   destination: pink plate
-  expected_end_state: the yellow doll is in the pink plate
+  expected_end_state: The yellow doll is in the pink plate.
+- step: Pick up the blue stapler with the right arm
+  subtasks: [5, 6]
+  target: blue stapler
+  destination: null
+  expected_end_state: The blue stapler is lifted off the table.
 - step: Place the blue stapler into the purple plate
-  subtasks:
-  - 5
-  - 6
-  - 7
-  - 8
+  subtasks: [7, 8]
   target: blue stapler
   destination: purple plate
-  expected_end_state: the blue stapler is in the purple plate
+  expected_end_state: The blue stapler is in the purple plate.

@@ -7,12 +7,13 @@ subtasks:
 - 3. Move the right arm to align with the black box on the left.
 - 4. Release the gripper to place the object into the black box.
 macro_steps:
+- step: Pick up the cola bottle
+  subtasks: [1, 2]
+  target: cola bottle
+  destination: null
+  expected_end_state: The cola bottle is lifted off the table.
 - step: Place the cola bottle in the black box
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: cola bottle
   destination: black box
-  expected_end_state: the cola bottle is in the black box
+  expected_end_state: The cola bottle is inside the black box.

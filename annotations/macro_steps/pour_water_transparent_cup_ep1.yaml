@@ -9,19 +9,18 @@ subtasks:
 - 5. Return the right arm to an upright position to stop pouring.
 - 6. Release the grip on the pink cup.
 macro_steps:
+- step: Pick up the pink cup by the handle
+  subtasks: [1, 2]
+  target: pink cup
+  destination: null
+  expected_end_state: The pink cup is lifted off the table.
 - step: Pour the colored water into the transparent cup
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: colored water
   destination: transparent cup
-  expected_end_state: the transparent cup contains colored water
+  expected_end_state: The transparent cup contains colored water.
 - step: Put the pink cup back on the table
-  subtasks:
-  - 5
-  - 6
+  subtasks: [5, 6]
   target: pink cup
   destination: table
-  expected_end_state: the pink cup is upright on the table
+  expected_end_state: The pink cup is upright on the table.

@@ -9,19 +9,18 @@ subtasks:
 - 5. Move the right arm to align with the drawer handle.
 - 6. Push the drawer closed.
 macro_steps:
+- step: Pick up the yellow block
+  subtasks: [1, 2]
+  target: yellow block
+  destination: null
+  expected_end_state: The yellow block is lifted off the table.
 - step: Place the yellow block inside the drawer
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: yellow block
   destination: inside the drawer
-  expected_end_state: the yellow block is inside the drawer
+  expected_end_state: The yellow block is inside the drawer.
 - step: Push the drawer closed
-  subtasks:
-  - 5
-  - 6
+  subtasks: [5, 6]
   target: drawer
-  destination: closed
-  expected_end_state: the drawer is closed
+  destination: null
+  expected_end_state: The drawer is closed.

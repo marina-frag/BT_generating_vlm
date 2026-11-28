@@ -15,34 +15,33 @@ subtasks:
 - 10. Release the  right gripper to place the bowl into the microwave.
 - 11. Close the microwave door with the left arm.
 macro_steps:
+- step: Pick up the orange block
+  subtasks: [1, 2]
+  target: orange block
+  destination: null
+  expected_end_state: The orange block is lifted off the table.
 - step: Place the orange block into the bowl
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: orange block
   destination: bowl
-  expected_end_state: the orange block is in the bowl
+  expected_end_state: The orange block is in the bowl.
 - step: Open the microwave door
-  subtasks:
-  - 5
-  - 6
+  subtasks: [5, 6]
   target: microwave door
   destination: null
-  expected_end_state: the microwave door is open
+  expected_end_state: The microwave door is open.
+- step: Pick up the bowl
+  subtasks: [7, 8]
+  target: bowl
+  destination: null
+  expected_end_state: The bowl is lifted off the table.
 - step: Place the bowl into the microwave
-  subtasks:
-  - 7
-  - 8
-  - 9
-  - 10
+  subtasks: [9, 10]
   target: bowl
   destination: inside of the microwave
-  expected_end_state: the bowl is in the microwave
+  expected_end_state: The bowl is inside the microwave.
 - step: Close the microwave door
-  subtasks:
-  - 11
+  subtasks: [11]
   target: microwave door
   destination: null
-  expected_end_state: the microwave door is closed
+  expected_end_state: The microwave door is closed.

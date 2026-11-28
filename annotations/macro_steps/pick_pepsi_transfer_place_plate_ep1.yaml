@@ -11,21 +11,18 @@ subtasks:
 - 7. Move the right arm to align with the green plate.
 - 8. Place the Pepsi can upright on the green plate using the right arm.
 macro_steps:
+- step: Pick up the Pepsi can with the left arm
+  subtasks: [1, 2]
+  target: Pepsi can
+  destination: null
+  expected_end_state: The Pepsi can is lifted off the table.
 - step: Transfer the Pepsi can to the right arm
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
+  subtasks: [3, 4, 5, 6]
   target: Pepsi can
   destination: right arm
-  expected_end_state: the Pepsi can is held by the right arm and not by the left arm
-- step: Place the Pepsi can on the green plate
-  subtasks:
-  - 7
-  - 8
+  expected_end_state: The Pepsi can is held by the right arm and not by the left arm.
+- step: Place the Pepsi can upright on the green plate
+  subtasks: [7, 8]
   target: Pepsi can
   destination: green plate
-  expected_end_state: the Pepsi can is upright on the green plate
+  expected_end_state: The Pepsi can is upright on the green plate.

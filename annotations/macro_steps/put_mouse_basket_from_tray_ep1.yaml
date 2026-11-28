@@ -6,12 +6,13 @@ subtasks:
 - 3. Move the left arm to align with the basket.
 - 4. Release the gripper to place the mouse into the basket.
 macro_steps:
+- step: Pick up the mouse from the green tray
+  subtasks: [1, 2]
+  target: mouse
+  destination: null
+  expected_end_state: The mouse is out of the green tray.
 - step: Place the mouse into the basket
-  subtasks:
-  - 1
-  - 2
-  - 3
-  - 4
+  subtasks: [3, 4]
   target: mouse
   destination: basket
-  expected_end_state: the mouse is in the basket
+  expected_end_state: The mouse is in the basket.
