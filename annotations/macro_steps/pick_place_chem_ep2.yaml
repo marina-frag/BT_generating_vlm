@@ -21,7 +21,7 @@ macro_steps:
   subtasks: [3, 4]
   target: vial
   destination: left empty slot on the rack
-  expected_end_state: The vial is in the left empty slot on the rack.
+  expected_end_state: The vial is standing in the rack.
 - step: Pick up the test tube with the right arm
   subtasks: [5, 6]
   target: test tube
@@ -31,4 +31,4 @@ macro_steps:
   subtasks: [7, 8]
   target: test tube
   destination: right empty slot on the rack
-  expected_end_state: The test tube is in the right empty slot on the rack.
+  expected_end_state: The test tube is standing in the rack.

@@ -213,3 +213,7 @@ macro_steps:
 | `pick_tape_thread_marker` | Η ταινία είναι σχεδόν διάφανη και έχει χαμηλή αντίθεση στο τελικό frame |
 | `stack_three_color_cubes_ep1` | Ο κόκκινος κύβος φαίνεται μετατοπισμένος. Να επιβεβαιωθεί ότι μένει σταθερός πάνω στον πράσινο |
 | `put_doll_pink_plate_stapler_purple_plate_ep1` | Η κούκλα φαίνεται πορτοκαλί ενώ το instruction λέει yellow. Κράτησα το όνομα του instruction |
+
+
+
+<!-- Checked by marina -->
