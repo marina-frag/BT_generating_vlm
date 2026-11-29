@@ -1,0 +1,186 @@
+{
+  "frozen_at": "2026-11-29T22:41:44+02:00",
+  "annotator": "mf",
+  "inputs": {
+    "candidates": {
+      "path": "outputs/labels/candidates.jsonl",
+      "sha256": "07f26551cc2d090058409fab7b1e4506c73e5102497afde9cbeecb91fb90fd45"
+    },
+    "audit_criteria": {
+      "path": "docs/audit_criteria.md",
+      "sha256": "60e0a26b5fe6ca6a523f07b068741704e75605c82670a340fa8bdaadea396b31"
+    },
+    "macro_steps": {
+      "grab_socket_unplug_charger_ep1.yaml": "f385fdbdd9afd10e2393b13793dbdb9da10aca6445869c575cec96d4aa681f1a",
+      "lift_lid_and_place_cube_ep1.yaml": "a27290a95e74021e76f40f882149caf31e8c959a70b8ba3dd4e5bb1bad081c40",
+      "pick_marker_draw_cross_ep1.yaml": "c51244a8c919e8e0e0d1400ee9e5f315824646569dcf3ff62ae7911f6bc12225",
+      "pick_marker_draw_cross_ep2.yaml": "2ce6975c03883599bbb424b11a1400eda69a2cd7157a57617a2dc2a7fe04a011",
+      "pick_mouse_place_laptop.yaml": "4ce39bde4aaf3d47659bb44eaf44a0b44f0568966cb3bb3f87ac70325ce1b93c",
+      "pick_object_place_left_box_ep1.yaml": "2b6f00638d3849e399ba8009baf0d56f8b6bf99060345d8cd07636e4bb04ff47",
+      "pick_object_place_left_box_ep2.yaml": "d8bc4b01c077e79bc409cc3da30aa20e0f99fd82ad55ccd19710bf446f45ac75",
+      "pick_orange_block_place_into_microwave.yaml": "8f0e3c54a42a8b7f7646deed94148efb754e24220d62f02601ca9e5cd78f1037",
+      "pick_pen_transfer_plate.yaml": "89e7d0360fa56ca2fcbdde402184d20c00ba147c928eee418c38fc6a5e8f9fa3",
+      "pick_pepsi_transfer_place_plate_ep1.yaml": "83609e1a8f241487b18e7af8892787572dc0f36942286f6abbe13a6e0189964e",
+      "pick_place_chem_ep1.yaml": "4225afffa220393e9d8e0dbadd10ef49f68f5a537ae3283f442176a1281c2eb2",
+      "pick_place_chem_ep2.yaml": "25739cec67befe4a10b91e1d9dc867056a43a1bc24294f7485babeb0a4a81c3a",
+      "pick_plate_from_drawer_put_pink_cube_ep1.yaml": "197e6923f902e6e1d967a5c5effa417607907d3c6ae526026a9b3809303e13c3",
+      "pick_tape_thread_marker.yaml": "fc45701093b073f85c6a64239b7f56d5d4d93eb838d68e20de158c37bd23e1ed",
+      "place_block_into_drawer.yaml": "7bed69a9e1f7ffee78af86431d6062ad1ee36c8f7cb7e65f462d0f9fec432fec",
+      "place_spoon_drawer_push.yaml": "0a100d75710ccf2c2d120a62512f074ccf12b9043e33c4c72fbe0cba78412a74",
+      "pour_sausage_into_pot.yaml": "18f426f84bdb474af8f196edb266277058f5fdc415e9caa9eba71cba31900957",
+      "pour_water_transparent_cup_ep1.yaml": "9333fae5c1333adb8351a0dacbeaa2201cc4bcff5dcc383f1d2e85a73f177d96",
+      "pour_water_transparent_cup_ep2.yaml": "9fb2d2ea2710a9cf352f422287a6e72b7110b473d9244dd5b12db1a8cd3e5428",
+      "pull_bottom_drawer_put_can_ep1.yaml": "e514f2ccd83d42234a9ce8ba31f20a28e3d0defb96d4e6994bb54470dc87e230",
+      "pull_bottom_drawer_put_can_ep2.yaml": "b1550587cf6b6b9612d7fb3c8b4691f773b0aa302d9572413937c40284e295b0",
+      "pull_open_drawer.yaml": "8370c82b6b4eb4b80f6158afbe40dc8e8beac0820218dcb5064680abb6dc07eb",
+      "pull_top_drawer_put_controller.yaml": "05746aaca52641b8aeef101503934ec1cac09fe5c33041c2f8b5552c3fd3f5af",
+      "put_doll_pink_plate_stapler_purple_plate_ep1.yaml": "c296a5dcb1b4cbf314934b9ad03caaa48004e2585d4f07c1d81e9955fbce35ce",
+      "put_mouse_basket_from_tray_ep1.yaml": "e06b1e872b2a54816c2d20f7f208eda9676d6eb70f5d785f2730ae58d8b0bcb7",
+      "stack_cup_cola.yaml": "ac76bfcdf3e290bc84f4bbf2b2c60b491169a2e069f592a80e95d83bfb83e647",
+      "stack_three_color_cubes_ep1.yaml": "d1b272060fd8f4a30394fac27410ce3e05c7111098a50bf88805f3d6b2b08488",
+      "stack_three_color_cubes_ep2.yaml": "9c01abe08e1998e1412213276b566caeb16503a55dac25ce3824a35950e3aa45"
+    }
+  },
+  "splits": {
+    "dev": {
+      "audit_log": "annotations/audit/dev_mf.jsonl",
+      "audit_log_sha256": "4ea975a57fe5d53b5e9c00f6c8bceb51f0ebe4054d4e2fa077fff94cf4141601",
+      "frozen_file": "outputs/labels/frozen/dev.jsonl",
+      "frozen_sha256": "f79b7a4330ede2cf2ff38a5a930f84e019ceb0db60e4b28d367195825fc2f06a",
+      "decided": 278,
+      "candidates": 3623,
+      "accepted": 266,
+      "rejected": 12,
+      "accepted_by_label": {
+        "1": 139,
+        "0": 127
+      },
+      "accepted_by_rule": {
+        "R1": 139,
+        "R2": 33,
+        "R3": 94
+      },
+      "accepted_by_task": {
+        "grab_socket_unplug_charger_ep1": 4,
+        "lift_lid_and_place_cube_ep1": 12,
+        "pick_marker_draw_cross_ep1": 12,
+        "pick_marker_draw_cross_ep2": 2,
+        "pick_object_place_left_box_ep1": 8,
+        "pick_object_place_left_box_ep2": 6,
+        "pick_orange_block_place_into_microwave": 24,
+        "pick_pepsi_transfer_place_plate_ep1": 12,
+        "pick_place_chem_ep1": 16,
+        "pick_place_chem_ep2": 16,
+        "pick_plate_from_drawer_put_pink_cube_ep1": 13,
+        "place_block_into_drawer": 11,
+        "pour_sausage_into_pot": 11,
+        "pour_water_transparent_cup_ep1": 12,
+        "pour_water_transparent_cup_ep2": 4,
+        "pull_bottom_drawer_put_can_ep1": 16,
+        "pull_bottom_drawer_put_can_ep2": 14,
+        "pull_open_drawer": 3,
+        "put_doll_pink_plate_stapler_purple_plate_ep1": 16,
+        "put_mouse_basket_from_tray_ep1": 8,
+        "stack_cup_cola": 16,
+        "stack_three_color_cubes_ep1": 16,
+        "stack_three_color_cubes_ep2": 14
+      },
+      "reject_reasons": {
+        "occluded": 6,
+        "label_wrong": 4,
+        "bad_macro_step": 1,
+        "ambiguous_state": 1
+      },
+      "corrected_records": 3
+    },
+    "test": {
+      "audit_log": "annotations/audit/test_mf.jsonl",
+      "audit_log_sha256": "a6ba117182acbaa069f6fd7a9f10b6f60df2b65362e75767e860327b4c290d17",
+      "frozen_file": "outputs/labels/frozen/test.jsonl",
+      "frozen_sha256": "a5b4081b1860cd6aef0d011040bb958cd3f85f1407eb15a2c22de875aea9da86",
+      "decided": 208,
+      "candidates": 589,
+      "accepted": 200,
+      "rejected": 8,
+      "accepted_by_label": {
+        "1": 100,
+        "0": 100
+      },
+      "accepted_by_rule": {
+        "R1": 100,
+        "R2": 26,
+        "R3": 74
+      },
+      "accepted_by_task": {
+        "grab_socket_unplug_charger_ep1": 4,
+        "lift_lid_and_place_cube_ep1": 9,
+        "pick_marker_draw_cross_ep1": 11,
+        "pick_marker_draw_cross_ep2": 1,
+        "pick_object_place_left_box_ep1": 7,
+        "pick_object_place_left_box_ep2": 4,
+        "pick_orange_block_place_into_microwave": 18,
+        "pick_pepsi_transfer_place_plate_ep1": 9,
+        "pick_place_chem_ep1": 14,
+        "pick_place_chem_ep2": 12,
+        "pick_plate_from_drawer_put_pink_cube_ep1": 13,
+        "place_block_into_drawer": 4,
+        "pour_sausage_into_pot": 8,
+        "pour_water_transparent_cup_ep1": 8,
+        "pour_water_transparent_cup_ep2": 2,
+        "pull_bottom_drawer_put_can_ep1": 12,
+        "pull_bottom_drawer_put_can_ep2": 5,
+        "pull_open_drawer": 3,
+        "put_doll_pink_plate_stapler_purple_plate_ep1": 15,
+        "put_mouse_basket_from_tray_ep1": 8,
+        "stack_cup_cola": 9,
+        "stack_three_color_cubes_ep1": 16,
+        "stack_three_color_cubes_ep2": 8
+      },
+      "reject_reasons": {
+        "label_wrong": 4,
+        "occluded": 2,
+        "ambiguous_state": 1,
+        "out_of_frame": 1
+      },
+      "corrected_records": 0
+    },
+    "test_unseen": {
+      "audit_log": "annotations/audit/test_unseen_mf.jsonl",
+      "audit_log_sha256": "51548e09f181edcd4c849701316ca0533d692a178c13f549652adfa666a300f5",
+      "frozen_file": "outputs/labels/frozen/test_unseen.jsonl",
+      "frozen_sha256": "f8f79d4087245239c8d88035cb81155c9b26b60099e3c24ba0467a982ab86081",
+      "decided": 100,
+      "candidates": 100,
+      "accepted": 90,
+      "rejected": 10,
+      "accepted_by_label": {
+        "0": 31,
+        "1": 59
+      },
+      "accepted_by_rule": {
+        "R1": 59,
+        "R2": 15,
+        "R3": 16
+      },
+      "accepted_by_task": {
+        "pick_mouse_place_laptop": 17,
+        "pick_pen_transfer_plate": 21,
+        "pick_tape_thread_marker": 16,
+        "place_spoon_drawer_push": 16,
+        "pull_top_drawer_put_controller": 20
+      },
+      "reject_reasons": {
+        "label_wrong": 7,
+        "occluded": 3
+      },
+      "corrected_records": 0
+    }
+  },
+  "warnings": [],
+  "git_head_before_freeze": "460952c86d4c775c4f329e739967b0f5a8e68ad7",
+  "gate_G1": {
+    "rule": "test accepted >= 150",
+    "test_accepted": 200,
+    "passed": true
+  }
+}
