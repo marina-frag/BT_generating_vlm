@@ -45,7 +45,14 @@ def load_examples(candidates_path, macro_dir, split):
     for line in candidates_path.read_text(encoding="utf-8").splitlines():
         example = json.loads(line)
         if example["split"] == SPLITS[split]:
-            example["end_state"] = macros[example["task"]][example["macro_step_index"]]["expected_end_state"]
+            steps = macros[example["task"]]
+            index = example["macro_step_index"]
+            if index >= len(steps) or steps[index]["step"] != example["macro_step"]:
+                raise SystemExit(
+                    f"{candidates_path} is out of date for {example['task']} (macro-step {index} changed).\n"
+                    "Run: python scripts/make_candidates.py"
+                )
+            example["end_state"] = steps[index]["expected_end_state"]
             examples.append(example)
     return examples
 
